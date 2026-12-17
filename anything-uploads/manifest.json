@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "projectGroupId": "e25efee9-ab16-4663-94ba-b6d183acca36",
+  "filesFolder": "apps/web/public/anything-uploads",
+  "files": [
+    {
+      "path": "103feec2-fd01-42dc-9d7d-676fec44f553",
+      "oldUrls": [
+        "https://raw.createusercontent.com/103feec2-fd01-42dc-9d7d-676fec44f553/",
+        "https://ucarecdn.com/103feec2-fd01-42dc-9d7d-676fec44f553/"
+      ],
+      "size": 1096832,
+      "contentType": "application/octet-stream",
+      "source": "uploadcare"
+    },
+    {
+      "path": "e4b05696-eae5-456b-b199-a4dd5a59886d.png",
+      "oldUrls": [
+        "https://raw.createusercontent.com/e4b05696-eae5-456b-b199-a4dd5a59886d/",
+        "https://ucarecdn.com/e4b05696-eae5-456b-b199-a4dd5a59886d/"
+      ],
+      "size": 2888868,
+      "contentType": "image/png",
+      "source": "uploadcare"
+    }
+  ],
+  "skipped": [],
+  "notServed": []
+}
