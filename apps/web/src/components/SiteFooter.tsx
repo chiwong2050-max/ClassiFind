@@ -28,6 +28,14 @@ export default function SiteFooter() {
           <Link href="/australia/safety" data-cf-dedupe="1" className={item}>Safety Guide</Link>
           <span data-cf-sep="1" aria-hidden="true">·</span>
           <Link href="/terms" data-cf-dedupe="1" className={item}>Terms</Link>
+          <span data-cf-sep="1" aria-hidden="true">·</span>
+          <a href="/help" data-cf-dedupe="1" className={item}>Help Centre</a>
+          <span data-cf-sep="1" aria-hidden="true">·</span>
+          <a href="/about" data-cf-dedupe="1" className={item}>About</a>
+          <span data-cf-sep="1" aria-hidden="true">·</span>
+          <a href="/privacy" data-cf-dedupe="1" className={item}>Privacy</a>
+          <span data-cf-sep="1" aria-hidden="true">·</span>
+          <a href="/contact" data-cf-dedupe="1" className={item}>Contact</a>
         </nav>
         <p className="flex flex-wrap justify-center gap-x-2 gap-y-1">
           <span>Related free apps:</span>

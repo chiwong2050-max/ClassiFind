@@ -580,36 +580,6 @@ export default function GlobalHomePage() {
           </div>
         </div>
       </main>
-
-      {/* Footer */}
-      <footer className="bg-gray-900 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="text-center">
-            <div className="flex items-center justify-center mb-4">
-              <img
-                src="/anything-uploads/e4b05696-eae5-456b-b199-a4dd5a59886d.png"
-                alt="ClassiFind Logo"
-                className="h-10 w-10 mr-3"
-              />
-              <span className="text-xl font-semibold">ClassiFind</span>
-            </div>
-            <p className="text-gray-400 mb-8">
-              Free business directories connecting customers with local
-              providers worldwide.
-            </p>
-
-            <div className="border-t border-gray-800 pt-8">
-              <p className="text-sm text-gray-400">
-                © 2025 ClassiFind.online - Global Business Directory. All rights
-                reserved.
-              </p>
-              <p className="text-sm text-gray-500 mt-2">
-                🌍 Connecting businesses worldwide
-              </p>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

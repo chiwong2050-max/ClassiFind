@@ -13,6 +13,32 @@ import {
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
+function firstImage(images) {
+  try {
+    const arr = typeof images === "string" ? JSON.parse(images) : images;
+    if (Array.isArray(arr) && arr.length > 0) return arr[0];
+    if (typeof arr === "string" && arr) return arr;
+  } catch (e) {}
+  return null;
+}
+
+function priceOf(listing) {
+  if (
+    listing.price === null ||
+    listing.price === undefined ||
+    listing.price === ""
+  ) {
+    return listing.price_type === "contact" ? "Contact" : "Free";
+  }
+  const raw = String(listing.price);
+  if (/[a-zA-Z]/.test(raw) || raw.startsWith("$")) return raw;
+  return "$" + raw;
+}
+
+function locationOf(listing) {
+  return [listing.city, listing.state].filter(Boolean).join(", ") || "Australia";
+}
+
 export default function SearchResultsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedFilters, setSelectedFilters] = useState({
@@ -74,98 +100,17 @@ export default function SearchResultsPage() {
         setTotalResults(data.pagination?.total || 0);
       } else {
         console.error("Failed to fetch search results");
-        // Show mock data as fallback
-        setResults(mockSearchResults);
-        setTotalResults(mockSearchResults.length);
+        setResults([]);
+        setTotalResults(0);
       }
     } catch (error) {
       console.error("Search error:", error);
-      // Show mock data as fallback
-      setResults(mockSearchResults);
-      setTotalResults(mockSearchResults.length);
+      setResults([]);
+      setTotalResults(0);
     } finally {
       setLoading(false);
     }
   };
-
-  // Mock search results for demonstration
-  const mockSearchResults = [
-    {
-      id: 1,
-      title: "iPhone 14 Pro Max 256GB - Space Black",
-      price: "$1,200",
-      originalPrice: "$1,899",
-      location: "Sydney, NSW",
-      category: "Electronics",
-      condition: "Excellent",
-      posted: "2 days ago",
-      image:
-        "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&h=300&fit=crop",
-      featured: true,
-    },
-    {
-      id: 2,
-      title: "2019 Toyota Camry - Low Mileage",
-      price: "$28,500",
-      location: "Melbourne, VIC",
-      category: "Cars & Vehicles",
-      condition: "Excellent",
-      posted: "1 day ago",
-      image:
-        "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&h=300&fit=crop",
-      featured: true,
-    },
-    {
-      id: 3,
-      title: "Software Engineer - Full Time",
-      price: "$95,000/year",
-      location: "Brisbane, QLD",
-      category: "Jobs",
-      condition: "New",
-      posted: "3 days ago",
-      image:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop",
-      featured: false,
-    },
-    {
-      id: 4,
-      title: "Designer Leather Handbag - Gucci",
-      price: "$850",
-      originalPrice: "$2,200",
-      location: "Perth, WA",
-      category: "Fashion",
-      condition: "Excellent",
-      posted: "1 day ago",
-      image:
-        "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&h=300&fit=crop",
-      featured: false,
-    },
-    {
-      id: 5,
-      title: "3-Seater Grey Fabric Sofa",
-      price: "$450",
-      originalPrice: "$899",
-      location: "Adelaide, SA",
-      category: "Home & Garden",
-      condition: "Excellent",
-      posted: "1 day ago",
-      image:
-        "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=300&fit=crop",
-      featured: false,
-    },
-    {
-      id: 6,
-      title: "Professional House Cleaning Service",
-      price: "$25/hour",
-      location: "Gold Coast, QLD",
-      category: "Services",
-      condition: "New",
-      posted: "2 days ago",
-      image:
-        "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&h=300&fit=crop",
-      featured: false,
-    },
-  ];
 
   const cities = [
     "All Australia",
@@ -543,48 +488,38 @@ export default function SearchResultsPage() {
                 className="bg-white rounded-xl shadow-xs hover:shadow-lg transition-all duration-300 border border-gray-100 hover:border-blue-200 overflow-hidden"
               >
                 <div className="relative">
-                  <img
-                    src={result.image}
-                    alt={result.title}
-                    className="w-full h-48 object-cover"
-                  />
+                  {firstImage(result.images) ? (
+                    <img
+                      src={firstImage(result.images)}
+                      alt={result.title}
+                      className="w-full h-48 object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-48 bg-gray-100 flex items-center justify-center text-gray-400 text-sm">
+                      No photo
+                    </div>
+                  )}
                   {result.featured && (
                     <div className="absolute top-3 left-3 bg-orange-500 text-white px-2 py-1 rounded-full text-xs font-medium flex items-center">
                       <Star size={12} className="mr-1" />
                       Featured
                     </div>
                   )}
-                  <div className="absolute top-3 right-3 bg-green-600 text-white px-2 py-1 rounded-full text-xs font-medium">
-                    {result.condition}
-                  </div>
-                  <button className="absolute bottom-3 right-3 bg-white/80 backdrop-blur-xs p-2 rounded-full hover:bg-white transition-colors">
-                    <Heart
-                      size={16}
-                      className="text-gray-600 hover:text-red-500"
-                    />
-                  </button>
                 </div>
 
                 <div className="p-6">
                   <div className="flex justify-between items-start mb-3">
-                    <div>
-                      <div className="text-2xl font-bold text-blue-600">
-                        {result.price}
-                      </div>
-                      {result.originalPrice && (
-                        <div className="text-sm text-gray-500 line-through">
-                          {result.originalPrice}
-                        </div>
-                      )}
+                    <div className="text-2xl font-bold text-blue-600">
+                      {priceOf(result)}
                     </div>
                     <div className="text-sm text-gray-500 flex items-center">
                       <MapPin size={14} className="mr-1" />
-                      {result.location}
+                      {locationOf(result)}
                     </div>
                   </div>
 
                   <a
-                    href={`/australia/${getCategorySlug(result.category)}/${result.id}`}
+                    href={`/australia/${result.category_slug || "general"}/${result.id}`}
                     className="text-lg font-semibold text-gray-800 hover:text-blue-600 transition-colors block mb-2"
                   >
                     {result.title}
@@ -592,17 +527,13 @@ export default function SearchResultsPage() {
 
                   <div className="flex items-center justify-between mb-4 text-sm text-gray-600">
                     <span className="bg-blue-50 text-blue-600 px-2 py-1 rounded-full">
-                      {result.category}
+                      {result.category_name}
                     </span>
-                    <span>Posted {result.posted}</span>
                   </div>
 
                   <div className="flex justify-between items-center pt-4 border-t border-gray-100">
-                    <div className="text-sm text-gray-500">
-                      Posted {result.posted}
-                    </div>
                     <a
-                      href={`/australia/${getCategorySlug(result.category)}/${result.id}`}
+                      href={`/australia/${result.category_slug || "general"}/${result.id}`}
                       className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm"
                     >
                       View Details

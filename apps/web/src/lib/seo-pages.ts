@@ -3,12 +3,12 @@
 // Undo: bash /root/bk/classifind-canonical-20261217/UNDO.sh --yes
 export const SITE = "https://classifind.online";
 
-const CITIES: Record<string, string> = {
+export const CITIES: Record<string, string> = {
   sydney: "Sydney", melbourne: "Melbourne", brisbane: "Brisbane", perth: "Perth",
   adelaide: "Adelaide", "gold-coast": "Gold Coast", canberra: "Canberra",
   newcastle: "Newcastle", wollongong: "Wollongong", "sunshine-coast": "Sunshine Coast",
 };
-const CATS: Record<string, string> = {
+export const CATS: Record<string, string> = {
   jobs: "Jobs", "cars-and-vehicles": "Cars & Vehicles", "real-estate": "Real Estate",
   electronics: "Electronics", fashion: "Fashion", "home-and-garden": "Home & Garden",
   services: "Services", "sports-and-leisure": "Sports & Leisure", pets: "Pets",
@@ -45,6 +45,22 @@ const PAGES: Record<string, { title: string; description: string; noindex?: bool
     title: "Terms of Service | ClassiFind Australia",
     description: "Terms of Service for ClassiFind Australia, including the business listings policy, data sources and business owner rights.",
   },
+  "/privacy": {
+    title: "Privacy Policy | ClassiFind Australia",
+    description: "How ClassiFind Australia collects, uses and protects your data: account email, ads you post, messages, basic visit statistics, cookies, and how to ask us to remove your data.",
+  },
+  "/about": {
+    title: "About ClassiFind | Free Classifieds & Local Business Directory",
+    description: "ClassiFind is a free classifieds and local business directory for Australia. Post and browse ads at no cost, and find local service providers and product sellers by city and category.",
+  },
+  "/help": {
+    title: "Help Center | ClassiFind Australia",
+    description: "ClassiFind help: how to post, edit or delete an ad, safety tips, how to report a listing, and how to contact us.",
+  },
+  "/contact": {
+    title: "Contact Us | ClassiFind Australia",
+    description: "Contact the ClassiFind Australia team for help with your account, ads, safety or general enquiries.",
+  },
   "/account/signin": {
     title: "Sign In | ClassiFind Australia",
     description: "Sign in to your ClassiFind Australia account to manage your ads and listings.",
@@ -66,18 +82,18 @@ export function normalisePath(p: string): string {
   return p || "/";
 }
 
-// Placeholder pages: the city URLs show "Business Not Found" (they hit the business-homepage route)
-// and the city+category / listing URLs show the same hard-coded sample car ad.
+// Placeholder pages: only URLs that still have no real page behind them stay out of Google.
+// City pages (/australia/sydney), city+category (/australia/sydney/electronics),
+// category pages (/australia/cars-and-vehicles) and listing pages now render real database
+// content, so they are indexable again. The remaining placeholders are routes that do not
+// exist: /australia/city/*, /australia/nationwide/* and the deep suburb URLs (4+ segments).
 export function isPlaceholder(path: string): boolean {
   const seg = path.split("/").filter(Boolean);
   if (seg[0] !== "australia") return false;
-  if (seg.length === 2 && CITIES[seg[1]]) return true;
   if (seg.length === 2 && seg[1] === "city") return true;
   if (seg.length === 3 && seg[1] === "city") return true;
-  if (seg.length === 3 && CITIES[seg[1]] && seg[2] !== "cars") return true;
   if (seg.length === 3 && seg[1] === "nationwide") return true;
-  if (seg.length === 3 && CATS[seg[1]] && seg[1] !== "jobs" && /^\d+$/.test(seg[2])) return true;
-  if (seg.length >= 4 && CITIES[seg[1]]) return true;
+  if (seg.length >= 4) return true;
   return false;
 }
 
@@ -99,12 +115,25 @@ export function pageSeo(rawPath: string): PageSeo {
     const c = CATS[seg[1]];
     title = `${c} - Free Classifieds in Australia | ClassiFind Australia`;
     description = `Browse free ${c.toLowerCase()} classified ads across Australia. Post your ${c.toLowerCase()} ad for free on ClassiFind.`;
+  } else if (seg[0] === "australia" && seg.length === 2 && CITIES[seg[1]]) {
+    const city = CITIES[seg[1]];
+    title = `Free Classifieds in ${city} | ClassiFind Australia`;
+    description = `Browse free classified ads in ${city}, Australia. Find jobs, cars, property, electronics and more, or post your own ad for free on ClassiFind.`;
+  } else if (seg[0] === "australia" && seg.length === 3 && CITIES[seg[1]] && CATS[seg[2]]) {
+    const city = CITIES[seg[1]];
+    const c = CATS[seg[2]];
+    title = `${c} in ${city} - Free Classifieds | ClassiFind Australia`;
+    description = `Browse free ${c.toLowerCase()} classified ads in ${city}, Australia. Post your own ${c.toLowerCase()} ad for free on ClassiFind.`;
   } else if (seg[0] === "australia" && seg.length === 3 && seg[1] === "jobs" && /^\d+$/.test(seg[2])) {
     title = `Job Ad ${seg[2]} | Jobs in Australia | ClassiFind Australia`;
     description = `View this job ad on ClassiFind Australia. Free job classifieds across Sydney, Melbourne, Brisbane, Perth and more.`;
   } else if (seg[0] === "australia" && seg.length === 3 && seg[1] === "sydney" && seg[2] === "cars") {
     title = "Free Cars & Vehicles in Sydney | ClassiFind Australia";
     description = "Browse cars and vehicles ads in Sydney. 100% free - post yours today! Find cars, motorcycles, and automotive parts across Sydney suburbs.";
+  } else if (seg[0] === "australia" && seg.length === 3 && CATS[seg[1]] && /^\d+$/.test(seg[2])) {
+    const c = CATS[seg[1]];
+    title = `${c} Ad ${seg[2]} | ClassiFind Australia`;
+    description = `View this ${c.toLowerCase()} ad on ClassiFind Australia, the free classifieds platform.`;
   } else if (placeholder) {
     title = `${seg.slice(1).map(titleCase).join(" ")} | ClassiFind Australia`;
     description = "ClassiFind Australia free classifieds.";

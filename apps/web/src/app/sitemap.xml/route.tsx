@@ -10,12 +10,13 @@ const CF_CATS = ["jobs","cars-and-vehicles","real-estate","electronics","fashion
 function cfIsPlaceholderPath(path) {
   const seg = path.split("/").filter(Boolean);
   if (seg[0] !== "australia") return false;
-  if (seg.length === 2 && (CF_CITIES.includes(seg[1]) || seg[1] === "city")) return true;
+  // Routes that still do not exist: /australia/city/*, /australia/nationwide/*
+  // and the deep suburb URLs (4+ segments). Everything else under /australia now
+  // renders real database content (city, city+category, category, listing pages).
+  if (seg.length === 2 && seg[1] === "city") return true;
   if (seg.length === 3 && seg[1] === "city") return true;
-  if (seg.length === 3 && CF_CITIES.includes(seg[1]) && seg[2] !== "cars") return true;
   if (seg.length === 3 && seg[1] === "nationwide") return true;
-  if (seg.length === 3 && CF_CATS.includes(seg[1]) && seg[1] !== "jobs" && /^\d+$/.test(seg[2])) return true;
-  if (seg.length >= 4 && CF_CITIES.includes(seg[1])) return true;
+  if (seg.length >= 4) return true;
   return false;
 }
 function cfCleanSitemap(xml) {
@@ -23,7 +24,6 @@ function cfCleanSitemap(xml) {
     let path = loc.trim();
     try { path = new URL(path).pathname; } catch (e) {}
     if (cfIsPlaceholderPath(path)) return "";
-    if (/^\/(about|privacy|help)$/.test(path)) return ""; // these return 404
     if (/^\/account\//.test(path)) return ""; // sign-in/sign-up are noindex
     return block;
   });
@@ -298,6 +298,13 @@ export async function GET() {
 
   <url>
     <loc>${baseUrl}/help</loc>
+    <lastmod>${currentDate}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>${baseUrl}/contact</loc>
     <lastmod>${currentDate}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>

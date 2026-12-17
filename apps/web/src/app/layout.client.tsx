@@ -26,9 +26,12 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
+  // NOTE: this component renders inside the app root layout (<html>/<body> in
+  // layout.tsx). It must NOT render its own <html>/<head>/<body>, otherwise the
+  // browser strips the nested tags and React throws hydration error #418.
+  // React 19 hoists <meta>/<link> rendered here into <head>.
   return (
-    <html lang="en-AU">
-      <head>
+    <>
         {/* PWA Meta Tags */}
         <link rel="manifest" href="/manifest" />
         <meta name="application-name" content="ClassiFind Australia" />
@@ -285,11 +288,9 @@ export default function RootLayout({ children }) {
             crossOrigin="anonymous"
           />
         )}
-      </head>
-      <body className="min-h-screen bg-gray-50">
-        <QueryClientProvider client={queryClient}>
-          {children}
-        </QueryClientProvider>
+      <QueryClientProvider client={queryClient}>
+        {children}
+      </QueryClientProvider>
 
         {/* Install PWA Prompt */}
         <script
@@ -313,7 +314,6 @@ export default function RootLayout({ children }) {
             `,
           }}
         />
-      </body>
-    </html>
+    </>
   );
 }

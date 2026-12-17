@@ -27,10 +27,23 @@ import { ShareModal } from "@/components/BusinessHomepage/ShareModal";
 import { StructuredData } from "@/components/BusinessHomepage/StructuredData";
 import { LoadingState } from "@/components/BusinessHomepage/LoadingState";
 import { ErrorState } from "@/components/BusinessHomepage/ErrorState";
+import CityLanding from "./CityLanding";
+import { CITIES } from "@/lib/seo-pages";
 
 export default function BusinessHomepage({ params: __paramsPromise }) {
   const params = __useParams() as any;
-  const { business, loading, error } = useBusinessHomepage(params.slug);
+
+  // Known city slug -> render the real city landing page, never a business page.
+  if (CITIES[params.slug]) {
+    return <CityLanding slug={params.slug} />;
+  }
+
+  return <BusinessHomepageInner slug={params.slug} />;
+}
+
+function BusinessHomepageInner({ slug }) {
+  const params = { slug };
+  const { business, loading, error } = useBusinessHomepage(slug);
   const { showShareModal, setShowShareModal, handleShare } = useShareModal();
 
   if (loading) {
