@@ -471,31 +471,6 @@ export default function NewZealandPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <div className="flex items-center justify-center mb-4">
-              <img
-                src="/anything-uploads/e4b05696-eae5-456b-b199-a4dd5a59886d.png"
-                alt="ClassiFind Logo"
-                className="h-8 w-8 mr-3"
-              />
-              <span className="text-lg font-semibold">
-                ClassiFind New Zealand
-              </span>
-            </div>
-            <p className="text-gray-400 mb-6">
-              Kiwi quality. Local expertise. Free forever.
-            </p>
-            <div className="border-t border-gray-800 pt-6">
-              <p className="text-sm text-gray-400">
-                © 2025 ClassiFind - New Zealand Business Directory
-              </p>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

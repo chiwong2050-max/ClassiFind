@@ -25,7 +25,11 @@ export default function SiteFooter() {
           <span data-cf-sep="1" aria-hidden="true">·</span>
           <Link href="/australia" data-cf-dedupe="1" className={item}>Browse Australia</Link>
           <span data-cf-sep="1" aria-hidden="true">·</span>
+          <Link href="/australia/browse" data-cf-dedupe="1" className={item}>Browse businesses</Link>
+          <span data-cf-sep="1" aria-hidden="true">·</span>
           <Link href="/australia/safety" data-cf-dedupe="1" className={item}>Safety Guide</Link>
+          <span data-cf-sep="1" aria-hidden="true">·</span>
+          <Link href="/australia/blog" data-cf-dedupe="1" className={item}>Blog</Link>
           <span data-cf-sep="1" aria-hidden="true">·</span>
           <Link href="/terms" data-cf-dedupe="1" className={item}>Terms</Link>
           <span data-cf-sep="1" aria-hidden="true">·</span>

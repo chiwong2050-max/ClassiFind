@@ -4,7 +4,6 @@
 import { useState, useEffect } from "react";
 import useUser from "@/utils/useUser";
 import { Header } from "@/components/AustraliaPage/Header";
-import { Footer } from "@/components/AustraliaPage/Footer";
 import UrgencyBanner from "@/components/UrgencyBanner";
 import EarlyAdopterIncentives from "@/components/EarlyAdopterIncentives";
 import FloatingSignupButton from "@/components/FloatingSignupButton";
@@ -575,8 +574,6 @@ export default function AustraliaPage() {
 
       {/* Floating Signup Button - Shows after 10 seconds */}
       <FloatingSignupButton />
-
-      <Footer />
     </div>
   );
 }
