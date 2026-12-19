@@ -350,7 +350,7 @@ export default function GlobalHomePage() {
               <div
                 key={country.name}
                 className={`relative bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden transition-all duration-300 ${
-                  country.status === "live" || country.status === "ready"
+                  country.status === "live"
                     ? "hover:shadow-2xl hover:scale-105 cursor-pointer"
                     : "opacity-75"
                 }`}
@@ -364,7 +364,7 @@ export default function GlobalHomePage() {
 
                 {country.status === "ready" && (
                   <div className="absolute top-4 right-4 bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-bold">
-                    {country.launchWeek}
+                    Coming soon
                   </div>
                 )}
 
@@ -381,7 +381,7 @@ export default function GlobalHomePage() {
                 )}
 
                 {/* Country Content */}
-                {country.status === "live" || country.status === "ready" ? (
+                {country.status === "live" ? (
                   <a
                     href={country.path}
                     className="block p-8 text-center group"
@@ -398,11 +398,7 @@ export default function GlobalHomePage() {
                       />
                     </div>
                     <div className="flex items-center justify-center mt-4 text-blue-600 group-hover:text-blue-700">
-                      <span className="mr-2">
-                        {country.status === "live"
-                          ? "Browse Businesses"
-                          : "Coming Soon"}
-                      </span>
+                      <span className="mr-2">Browse Businesses</span>
                       <ArrowRight
                         size={20}
                         className="group-hover:translate-x-1 transition-transform"
@@ -425,7 +421,7 @@ export default function GlobalHomePage() {
                     >
                       {country.status === "preparing"
                         ? "In Development"
-                        : "Planned Launch"}
+                        : "Coming soon"}
                     </div>
                   </div>
                 )}
