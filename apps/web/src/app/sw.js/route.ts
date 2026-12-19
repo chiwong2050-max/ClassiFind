@@ -1,30 +1,25 @@
 // @ts-nocheck
 export async function GET() {
   const swCode = `
-const CACHE_NAME = 'classifind-v1';
+const CACHE_NAME = 'classifind-v2';
+const OFFLINE_URL = '/offline.html';
+// Only the offline page and static icons are pre-cached. HTML pages are NOT
+// pre-cached: they are fetched network-first at runtime so a new deployment is
+// picked up as soon as the visitor is online.
 const urlsToCache = [
-  '/',
-  '/australia',
-  '/australia/jobs',
-  '/australia/cars-and-vehicles',
-  '/australia/real-estate',
-  '/australia/electronics',
-  '/australia/home-and-garden',
-  '/australia/fashion',
-  '/australia/services',
-  '/australia/sports-and-leisure',
-  '/australia/post-ad',
-  '/australia/search',
-  '/australia/dashboard',
-  '/offline.html'
+  OFFLINE_URL,
+  '/favicon.png'
 ];
 
-// Install event - cache resources
+// Install event - cache the offline page and static icons
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => {
-        return cache.addAll(urlsToCache);
+        // Add each URL separately so a missing file cannot fail the install.
+        return Promise.all(
+          urlsToCache.map((url) => cache.add(url).catch(() => {}))
+        );
       })
       .then(() => {
         self.skipWaiting();
@@ -70,12 +65,53 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Handle page requests with cache-first strategy
+  const acceptHeader = event.request.headers.get('accept') || '';
+  const isNavigation =
+    event.request.mode === 'navigate' || acceptHeader.includes('text/html');
+
+  // Page navigations use a network-first strategy: try the network first so a
+  // new deployment is picked up, and only fall back to the cached copy (then
+  // the offline page) when the network fails.
+  if (isNavigation) {
+    event.respondWith(
+      fetch(event.request)
+        .then((fetchResponse) => {
+          // Keep a copy of successful page loads for the offline fallback.
+          if (fetchResponse && fetchResponse.status === 200 && fetchResponse.type === 'basic') {
+            const responseToCache = fetchResponse.clone();
+
+            caches.open(CACHE_NAME)
+              .then((cache) => {
+                cache.put(event.request, responseToCache);
+              });
+          }
+
+          return fetchResponse;
+        })
+        .catch(() => {
+          return caches.match(event.request)
+            .then((cachedResponse) => {
+              if (cachedResponse) {
+                return cachedResponse;
+              }
+              return caches.match(OFFLINE_URL)
+                .then((offlineResponse) => {
+                  return offlineResponse || new Response('You are offline.', {
+                    status: 503,
+                    headers: { 'Content-Type': 'text/plain' }
+                  });
+                });
+            });
+        })
+    );
+    return;
+  }
+
+  // Static assets (/_next/static/..., images, icons, fonts) stay cache-first.
   event.respondWith(
     caches.match(event.request)
-      .then((response) => {
-        // Return cached version or fetch from network
-        return response || fetch(event.request)
+      .then((cachedResponse) => {
+        return cachedResponse || fetch(event.request)
           .then((fetchResponse) => {
             // Don't cache non-successful responses
             if (!fetchResponse || fetchResponse.status !== 200 || fetchResponse.type !== 'basic') {
@@ -92,12 +128,6 @@ self.addEventListener('fetch', (event) => {
               });
 
             return fetchResponse;
-          })
-          .catch(() => {
-            // Return offline page for navigation requests
-            if (event.request.mode === 'navigate') {
-              return caches.match('/offline.html');
-            }
           });
       })
   );
