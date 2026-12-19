@@ -1,7 +1,25 @@
 // @ts-nocheck
-"use client";
+// Server-rendered category page: the first page of ads is in the HTML,
+// then CategoryListings keeps client-side filtering working after hydration.
 import CategoryListings from "@/components/CategoryListings";
+import { getPublicListings } from "@/lib/server-listings";
 
-export default function HomeAndGardenPage() {
-  return <CategoryListings categorySlug="home-and-garden" categoryName="Home & Garden" />;
+export const revalidate = 300;
+
+export default async function CategoryPage() {
+  let initialListings = [];
+  try {
+    const result = await getPublicListings({ category: "home-and-garden", limit: 48 });
+    initialListings = result.listings;
+  } catch (error) {
+    console.error("Could not load listings on the server:", error);
+  }
+
+  return (
+    <CategoryListings
+      categorySlug="home-and-garden"
+      categoryName="Home & Garden"
+      initialListings={initialListings}
+    />
+  );
 }

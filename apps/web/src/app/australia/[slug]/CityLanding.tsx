@@ -26,12 +26,20 @@ function locationOf(listing) {
   return [listing.city, listing.state].filter(Boolean).join(", ") || "Australia";
 }
 
-export default function CityLanding({ slug }) {
+export default function CityLanding({ slug, initialListings }) {
   const city = CITIES[slug] || slug;
-  const [listings, setListings] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // The server page passes the first page of ads so they are in the HTML
+  // before hydration. Without it the component keeps its old client fetch.
+  const hasInitialListings = Array.isArray(initialListings);
+  const [listings, setListings] = useState(hasInitialListings ? initialListings : []);
+  const [loading, setLoading] = useState(!hasInitialListings);
 
   useEffect(() => {
+    if (hasInitialListings) {
+      setListings(initialListings);
+      setLoading(false);
+      return;
+    }
     let alive = true;
     setLoading(true);
     fetch(`/api/listings?location=${encodeURIComponent(city)}&limit=24`)
@@ -46,7 +54,7 @@ export default function CityLanding({ slug }) {
     return () => {
       alive = false;
     };
-  }, [city]);
+  }, [city, hasInitialListings, initialListings]);
 
   const categories = Object.entries(CATS);
 

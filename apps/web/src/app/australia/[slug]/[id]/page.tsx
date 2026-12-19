@@ -8,7 +8,10 @@ import { notFound } from "next/navigation";
 import CategoryListings from "@/components/CategoryListings";
 import ListingDetail from "@/components/ListingDetail";
 import { CITIES, CATS } from "@/lib/seo-pages";
+import { getPublicListings } from "@/lib/server-listings";
 import sql from "@/app/api/utils/sql";
+
+export const revalidate = 300;
 
 async function activeListingExists(id) {
   const rows = await sql`SELECT id FROM listings WHERE id = ${id} AND status = 'active'`;
@@ -32,12 +35,26 @@ export default async function AustraliaSlugIdPage({ params: paramsPromise }) {
     return <ListingDetail id={id} categorySlug={slug} />;
   }
 
+  const cityName = CITIES[slug];
+  let initialListings = [];
+  try {
+    const result = await getPublicListings({
+      category: id,
+      location: cityName,
+      limit: 48,
+    });
+    initialListings = result.listings;
+  } catch (error) {
+    console.error("Could not load category listings on the server:", error);
+  }
+
   return (
     <CategoryListings
       categorySlug={id}
       categoryName={CATS[id]}
-      citySlug={CITIES[slug] ? slug : undefined}
-      cityName={CITIES[slug]}
+      citySlug={cityName ? slug : undefined}
+      cityName={cityName}
+      initialListings={initialListings}
     />
   );
 }

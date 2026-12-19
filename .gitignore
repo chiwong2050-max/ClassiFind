@@ -73,3 +73,4 @@ development.sql
 .env.development
 .env.preview
 .env.production
+.neon

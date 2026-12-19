@@ -39,12 +39,21 @@ export default function CategoryListings({
   categoryName,
   citySlug,
   cityName,
+  initialListings,
 }) {
   const name = categoryName || titleCase(categorySlug);
-  const [listings, setListings] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // When the page renders on the server it passes the first page of ads, so
+  // the cards are already in the HTML before hydration.
+  const hasInitialListings = Array.isArray(initialListings);
+  const [listings, setListings] = useState(hasInitialListings ? initialListings : []);
+  const [loading, setLoading] = useState(!hasInitialListings);
 
   useEffect(() => {
+    if (hasInitialListings) {
+      setListings(initialListings);
+      setLoading(false);
+      return;
+    }
     let alive = true;
     setLoading(true);
     const params = new URLSearchParams();
@@ -63,7 +72,7 @@ export default function CategoryListings({
     return () => {
       alive = false;
     };
-  }, [categorySlug, cityName]);
+  }, [categorySlug, cityName, hasInitialListings, initialListings]);
 
   const heading = cityName ? `${name} in ${cityName}` : `${name} in Australia`;
   const adHref = (l) => `/australia/${l.category_slug || categorySlug}/${l.id}`;
