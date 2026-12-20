@@ -7,6 +7,7 @@ export type ListingFilters = {
   search?: string;
   category?: string;
   location?: string;
+  country?: string;
   priceMin?: string | number;
   priceMax?: string | number;
   limit?: number;
@@ -38,6 +39,7 @@ export async function getPublicListings(filters: ListingFilters = {}) {
   const search = String(filters.search ?? "").trim();
   const category = String(filters.category ?? "").trim();
   const location = String(filters.location ?? "").trim();
+  const country = String(filters.country ?? "").trim();
   const priceMin = String(filters.priceMin ?? "").trim();
   const priceMax = String(filters.priceMax ?? "").trim();
   const limit = positiveInt(filters.limit, 20, 100) || 20;
@@ -66,6 +68,10 @@ export async function getPublicListings(filters: ListingFilters = {}) {
     where.push(
       `(loc.city ILIKE ${add(`%${location}%`)} OR loc.state ILIKE $${params.length})`,
     );
+  }
+
+  if (country && country !== "all") {
+    where.push(`loc.country = ${add(country)}`);
   }
 
   if (priceMin && !Number.isNaN(Number(priceMin))) {

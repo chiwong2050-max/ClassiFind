@@ -8,6 +8,7 @@ import { Footer } from "@/components/AustraliaPage/Footer";
 import UrgencyBanner from "@/components/UrgencyBanner";
 import EarlyAdopterIncentives from "@/components/EarlyAdopterIncentives";
 import FloatingSignupButton from "@/components/FloatingSignupButton";
+import LatestAdLinks from "@/components/LatestAdLinks";
 import {
   Globe,
   Briefcase,
@@ -21,7 +22,7 @@ import {
   Database,
 } from "lucide-react";
 
-export default function UKPage({ initialBusinesses = [] }) {
+export default function UKPage({ initialBusinesses = [], initialListings = [] }) {
   const { data: user, loading: userLoading } = useUser();
   // First page comes from the server page so the cards are in the HTML.
   const [businesses, setBusinesses] = useState(initialBusinesses);
@@ -431,6 +432,13 @@ export default function UKPage({ initialBusinesses = [] }) {
             </div>
           )}
         </div>
+
+        {/* Real ads, server-rendered so their listing pages are linked from the hub */}
+        <LatestAdLinks
+          listings={initialListings}
+          country="UK"
+          browseHref="/uk/browse"
+        />
 
         {/* CTA Section */}
         <div className="bg-linear-to-r from-red-600 to-blue-600 rounded-2xl shadow-xl p-8 text-white text-center">

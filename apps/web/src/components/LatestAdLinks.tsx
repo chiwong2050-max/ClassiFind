@@ -1,7 +1,8 @@
 // @ts-nocheck
 // Compact, server-rendered list of real ads. Country pages render it with the
 // first page of active listings so crawlers and no-JS visitors get links to the
-// listing pages from the initial HTML.
+// listing pages from the initial HTML. Renders a friendly empty state when
+// there are no listings so the page never shows a loading placeholder.
 function priceOf(listing) {
   if (listing.price === null || listing.price === undefined || listing.price === "") {
     return listing.price_type === "contact" ? "Contact" : "Free";
@@ -15,15 +16,34 @@ function locationOf(listing, fallback) {
   return [listing.city, listing.state].filter(Boolean).join(", ") || fallback;
 }
 
-export default function LatestAdLinks({ listings = [], country = "Australia" }) {
-  if (!Array.isArray(listings) || listings.length === 0) return null;
+export default function LatestAdLinks({ listings = [], country = "Australia", browseHref = "/australia/browse" }) {
+  if (!Array.isArray(listings)) return null;
+
+  if (listings.length === 0) {
+    return (
+      <section className="mb-12">
+        <div className="text-center py-12 bg-white rounded-xl border border-gray-100">
+          <h3 className="text-xl font-bold text-gray-900 mb-2">No listings yet</h3>
+          <p className="text-gray-600 mb-4">
+            There are no active listings in {country} yet. Be the first to post one.
+          </p>
+          <a
+            href={browseHref}
+            className="inline-block bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
+          >
+            Post an ad
+          </a>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="mb-12">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-2xl font-bold text-gray-900">Latest ads</h2>
         <a
-          href="/australia/browse"
+          href={browseHref}
           className="text-blue-600 hover:text-blue-700 font-semibold"
         >
           Browse all ads
