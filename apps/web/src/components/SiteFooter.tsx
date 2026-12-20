@@ -35,6 +35,8 @@ export default function SiteFooter() {
           <span data-cf-sep="1" aria-hidden="true">·</span>
           <a href="/help" data-cf-dedupe="1" className={item}>Help Centre</a>
           <span data-cf-sep="1" aria-hidden="true">·</span>
+          <a href="/faq" data-cf-dedupe="1" className={item}>FAQ</a>
+          <span data-cf-sep="1" aria-hidden="true">·</span>
           <a href="/about" data-cf-dedupe="1" className={item}>About</a>
           <span data-cf-sep="1" aria-hidden="true">·</span>
           <a href="/privacy" data-cf-dedupe="1" className={item}>Privacy</a>

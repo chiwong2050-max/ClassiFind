@@ -16,6 +16,31 @@ export const CATS: Record<string, string> = {
   "books-music-and-games": "Books, Music & Games", "tickets-and-events": "Tickets & Events",
 };
 
+// Unique city descriptions (120-155 characters) so every city page has its own
+// search snippet instead of the generic "ClassiFind Australia free classifieds.".
+const CITY_DESCRIPTIONS: Record<string, string> = {
+  sydney:
+    "Browse free classified ads in Sydney, Australia: jobs, cars, property, electronics and more. Post your own Sydney ad for free on ClassiFind.",
+  melbourne:
+    "Find free classifieds in Melbourne, Australia: jobs, cars, property, furniture and more. Post your Melbourne ad for free on ClassiFind.",
+  brisbane:
+    "Browse free classified ads in Brisbane, Australia: jobs, cars, property, electronics and more. Post your Brisbane ad for free on ClassiFind.",
+  perth:
+    "Find free classifieds in Perth, Australia: jobs, cars, property, furniture and more. Post your Perth ad for free on ClassiFind.",
+  adelaide:
+    "Browse free classified ads in Adelaide, Australia: jobs, cars, property, electronics and more. Post your Adelaide ad for free on ClassiFind.",
+  "gold-coast":
+    "Find free classifieds in Gold Coast, Australia: jobs, cars, property, furniture and more. Post your Gold Coast ad for free on ClassiFind.",
+  canberra:
+    "Browse free classified ads in Canberra, Australia: jobs, cars, property, electronics and more. Post your Canberra ad for free on ClassiFind.",
+  newcastle:
+    "Find free classifieds in Newcastle, Australia: jobs, cars, property, furniture and more. Post your Newcastle ad for free on ClassiFind.",
+  wollongong:
+    "Browse free classified ads in Wollongong, Australia: jobs, cars, property, electronics and more. Post your Wollongong ad for free on ClassiFind.",
+  "sunshine-coast":
+    "Find free classifieds in Sunshine Coast, Australia: jobs, cars, property, furniture and more. Post your Sunshine Coast ad for free on ClassiFind.",
+};
+
 const PAGES: Record<string, { title: string; description: string; noindex?: boolean }> = {
   "/": {
     title: "ClassiFind Australia - Free Classifieds | Post & Browse Ads",
@@ -56,6 +81,30 @@ const PAGES: Record<string, { title: string; description: string; noindex?: bool
   "/help": {
     title: "Help Center | ClassiFind Australia",
     description: "ClassiFind help: how to post, edit or delete an ad, safety tips, how to report a listing, and how to contact us.",
+  },
+  "/faq": {
+    title: "FAQ | ClassiFind",
+    description: "Answers to common ClassiFind questions about free ads, editing or deleting ads, claiming a business listing, safety and support.",
+  },
+  "/australia/claim": {
+    title: "Claim Your Business Listing | ClassiFind",
+    description: "Find your business on ClassiFind and claim your free listing. Verify ownership to update your details, add photos and manage enquiries.",
+  },
+  "/uk/claim": {
+    title: "Claim Your Business Listing | ClassiFind UK",
+    description: "Find your business on ClassiFind UK and claim your free listing. Verify ownership to update your details, add photos and manage enquiries.",
+  },
+  "/usa/claim": {
+    title: "Claim Your Business Listing | ClassiFind USA",
+    description: "Find your business on ClassiFind USA and claim your free listing. Verify ownership to update your details, add photos and manage enquiries.",
+  },
+  "/canada/claim": {
+    title: "Claim Your Business Listing | ClassiFind Canada",
+    description: "Find your business on ClassiFind Canada and claim your free listing. Verify ownership to update your details, add photos and manage enquiries.",
+  },
+  "/new-zealand/claim": {
+    title: "Claim Your Business Listing | ClassiFind New Zealand",
+    description: "Find your business on ClassiFind New Zealand and claim your free listing. Verify ownership to update your details, add photos and manage enquiries.",
   },
   "/contact": {
     title: "Contact Us | ClassiFind Australia",
@@ -117,8 +166,10 @@ export function pageSeo(rawPath: string): PageSeo {
     description = `Browse free ${c.toLowerCase()} classified ads across Australia. Post your ${c.toLowerCase()} ad for free on ClassiFind.`;
   } else if (seg[0] === "australia" && seg.length === 2 && CITIES[seg[1]]) {
     const city = CITIES[seg[1]];
-    title = `Free Classifieds in ${city} | ClassiFind Australia`;
-    description = `Browse free classified ads in ${city}, Australia. Find jobs, cars, property, electronics and more, or post your own ad for free on ClassiFind.`;
+    title = `Free Classifieds in ${city}, Australia | ClassiFind`;
+    description =
+      CITY_DESCRIPTIONS[seg[1]] ||
+      `Browse free classified ads in ${city}, Australia. Find jobs, cars, property, electronics and more, or post your own ad for free on ClassiFind.`;
   } else if (seg[0] === "australia" && seg.length === 3 && CITIES[seg[1]] && CATS[seg[2]]) {
     const city = CITIES[seg[1]];
     const c = CATS[seg[2]];
