@@ -50,6 +50,38 @@ const PAGES: Record<string, { title: string; description: string; noindex?: bool
     title: "Find Local Australian Businesses & Free Classifieds | ClassiFind Australia",
     description: "Browse service providers, product sellers and free classified ads across Australia, by city and category. Post an ad for free on ClassiFind.",
   },
+  "/uk": {
+    title: "Free Classifieds & Local Businesses in the UK | ClassiFind",
+    description: "Browse free classified ads and local businesses across the United Kingdom: jobs, cars, property, trades and more. Post your ad for free on ClassiFind UK.",
+  },
+  "/usa": {
+    title: "Free Classifieds & Local Businesses in the USA | ClassiFind",
+    description: "Browse free classified ads and local businesses across the United States: jobs, cars, housing, services and more. Post your ad for free on ClassiFind USA.",
+  },
+  "/canada": {
+    title: "Free Classifieds & Local Businesses in Canada | ClassiFind",
+    description: "Browse free classified ads and local businesses across Canada: jobs, cars, real estate, home services and more. Post your ad for free on ClassiFind Canada.",
+  },
+  "/new-zealand": {
+    title: "Free Classifieds & Local Businesses in New Zealand | ClassiFind",
+    description: "Browse free classified ads and local businesses across New Zealand: jobs, cars, property, services and more. Post your ad for free on ClassiFind New Zealand.",
+  },
+  "/france": {
+    title: "Free Classifieds & Local Businesses in France | ClassiFind",
+    description: "Browse free classified ads and local businesses across France: jobs, cars, property, services and more. Post your ad for free on ClassiFind France.",
+  },
+  "/germany": {
+    title: "Free Classifieds & Local Businesses in Germany | ClassiFind",
+    description: "Browse free classified ads and local businesses across Germany: jobs, cars, property, services and more. Post your ad for free on ClassiFind Germany.",
+  },
+  "/netherlands": {
+    title: "Free Classifieds & Local Businesses in the Netherlands | ClassiFind",
+    description: "Browse free classified ads and local businesses across the Netherlands: jobs, cars, property, services and more. Post your ad for free on ClassiFind Netherlands.",
+  },
+  "/singapore": {
+    title: "Free Classifieds & Local Businesses in Singapore | ClassiFind",
+    description: "Browse free classified ads and local businesses across Singapore: jobs, cars, property, services and more. Post your ad for free on ClassiFind Singapore.",
+  },
   "/australia/search": {
     title: "Search Free Classifieds Across Australia | ClassiFind Australia",
     description: "Search free classified ads across Australia by keyword, city and category: jobs, cars, property, electronics, furniture and more.",

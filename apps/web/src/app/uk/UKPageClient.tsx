@@ -19,7 +19,6 @@ import {
   Filter,
   AlertTriangle,
   Zap,
-  Database,
 } from "lucide-react";
 
 export default function UKPage({ initialBusinesses = [], initialListings = [] }) {
@@ -138,34 +137,6 @@ export default function UKPage({ initialBusinesses = [], initialListings = [] })
   return (
     <div className="min-h-screen bg-gray-50">
       <Header user={user} userLoading={userLoading} country="uk" />
-
-      {/* Admin Quick Access Banner */}
-      <div className="bg-linear-to-r from-red-600 to-blue-600 text-white py-3">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <Database className="mr-2" size={20} />
-              <span className="font-medium">
-                👋 Admin: Need to populate UK businesses?
-              </span>
-            </div>
-            <div className="flex gap-3">
-              <a
-                href="/admin/populate"
-                className="bg-white text-red-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors font-bold text-sm"
-              >
-                📥 Import Data
-              </a>
-              <a
-                href="/uk/leaderboard"
-                className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-400 transition-colors font-bold text-sm"
-              >
-                🏆 Leaderboard
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
 
       {/* Hero Section */}
       <div className="bg-linear-to-r from-red-600 to-blue-600 text-white py-16">
@@ -368,7 +339,7 @@ export default function UKPage({ initialBusinesses = [], initialListings = [] })
               {businesses.map((business) => (
                 <a
                   key={business.id}
-                  href={`/uk/${business.slug}`}
+                  href={`/australia/${business.slug}`}
                   className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 group"
                 >
                   <div className="relative h-48 bg-linear-to-br from-red-100 to-blue-100">
