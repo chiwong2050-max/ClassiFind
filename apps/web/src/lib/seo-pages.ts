@@ -122,6 +122,38 @@ const PAGES: Record<string, { title: string; description: string; noindex?: bool
     title: "Post a Free Ad | ClassiFind Singapore",
     description: "Post your classified ad for free on ClassiFind Singapore. Choose a category, add photos and your contact details, then publish it in minutes.",
   },
+  "/uk/build-website": {
+    title: "Build a Website for Your UK Business | ClassiFind UK",
+    description: "Create a professional website for your UK business with ClassiFind UK. Choose a plan, add your business details and publish in minutes.",
+  },
+  "/usa/build-website": {
+    title: "Build a Website for Your US Business | ClassiFind USA",
+    description: "Create a professional website for your US business with ClassiFind USA. Choose a plan, add your business details and publish in minutes.",
+  },
+  "/canada/build-website": {
+    title: "Build a Website for Your Canadian Business | ClassiFind Canada",
+    description: "Create a professional website for your Canadian business with ClassiFind Canada. Choose a plan, add your business details and publish in minutes.",
+  },
+  "/new-zealand/build-website": {
+    title: "Build a Website for Your NZ Business | ClassiFind New Zealand",
+    description: "Create a professional website for your New Zealand business with ClassiFind New Zealand. Choose a plan, add your details and publish in minutes.",
+  },
+  "/france/build-website": {
+    title: "Build a Website for Your French Business | ClassiFind France",
+    description: "Create a professional website for your French business with ClassiFind France. Choose a plan, add your business details and publish in minutes.",
+  },
+  "/germany/build-website": {
+    title: "Build a Website for Your German Business | ClassiFind Germany",
+    description: "Create a professional website for your German business with ClassiFind Germany. Choose a plan, add your business details and publish in minutes.",
+  },
+  "/netherlands/build-website": {
+    title: "Build a Website for Your Dutch Business | ClassiFind Netherlands",
+    description: "Create a professional website for your Dutch business with ClassiFind Netherlands. Choose a plan, add your details and publish in minutes.",
+  },
+  "/singapore/build-website": {
+    title: "Build a Website for Your Singapore Business | ClassiFind Singapore",
+    description: "Create a professional website for your Singapore business with ClassiFind Singapore. Choose a plan, add your business details and publish in minutes.",
+  },
   "/australia/safety": {
     title: "Safety Guide - ClassiFind Australia",
     description: "Essential safety tips for buying and selling on ClassiFind. Protect yourself from scams, fraud and dangerous meetups when using online classifieds.",

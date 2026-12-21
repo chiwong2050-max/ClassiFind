@@ -236,6 +236,8 @@ export default function PricingPage() {
                 src="/anything-uploads/e4b05696-eae5-456b-b199-a4dd5a59886d.png"
                 alt="ClassiFind Logo"
                 className="h-10 w-10 mr-3"
+                loading="lazy"
+                decoding="async"
               />
               <span className="text-xl font-semibold">ClassiFind</span>
             </div>
