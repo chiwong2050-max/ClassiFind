@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 export function ContactSection({ business }) {
+  const country = business.country || "Australia";
   return (
     <div
       id="contact"
@@ -98,7 +99,7 @@ export function ContactSection({ business }) {
               </div>
               <div>
                 <div className="text-sm text-blue-100">Location</div>
-                <div className="font-bold">{business.city}, Australia</div>
+                <div className="font-bold">{business.city}, {country}</div>
               </div>
             </div>
 

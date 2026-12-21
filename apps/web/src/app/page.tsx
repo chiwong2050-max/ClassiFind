@@ -116,7 +116,7 @@ export default function GlobalHomePage() {
       launchWeek: "Live",
     },
 
-    // Phase 3 - Asian Markets - Singapore now live, others ready
+    // Phase 3 - Asian Markets - all live
     {
       name: "Hong Kong",
       flag: "🇭🇰",
@@ -145,7 +145,7 @@ export default function GlobalHomePage() {
       launchWeek: "Live",
     },
 
-    // Phase 4 - Additional Major Markets - NOW READY WITH AI
+    // Phase 4 - Additional Major Markets - all live
     {
       name: "Brazil",
       flag: "🇧🇷",
@@ -273,7 +273,7 @@ export default function GlobalHomePage() {
               </h3>
 
               <p className="text-xl text-blue-100 mb-6">
-                9 Major Markets Live • Professional tools • Marketing features •
+                17 Major Markets Live • Professional tools • Marketing features •
                 No monthly fees ever
               </p>
 
@@ -436,7 +436,7 @@ export default function GlobalHomePage() {
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
               <div className="bg-white rounded-lg p-4">
-                <div className="text-2xl font-bold text-green-600">9</div>
+                <div className="text-2xl font-bold text-green-600">17</div>
                 <div className="text-sm text-gray-600">Countries Live</div>
                 <div className="text-xs text-gray-500 mt-1">
                   🔥 Fully Operational
@@ -450,7 +450,7 @@ export default function GlobalHomePage() {
                 </div>
               </div>
               <div className="bg-white rounded-lg p-4">
-                <div className="text-2xl font-bold text-orange-600">7</div>
+                <div className="text-2xl font-bold text-orange-600">0</div>
                 <div className="text-sm text-gray-600">More Coming Soon</div>
                 <div className="text-xs text-gray-500 mt-1">
                   🚀 Global Expansion
@@ -471,8 +471,8 @@ export default function GlobalHomePage() {
             <div className="text-sm text-gray-600">Businesses Ready</div>
           </div>
           <div className="bg-white rounded-2xl shadow-lg p-6 text-center border border-gray-100">
-            <div className="text-4xl font-bold text-blue-600 mb-2">16</div>
-            <div className="text-sm text-gray-600">Countries Launching</div>
+            <div className="text-4xl font-bold text-blue-600 mb-2">17</div>
+            <div className="text-sm text-gray-600">Countries Live</div>
           </div>
           <div className="bg-white rounded-2xl shadow-lg p-6 text-center border border-gray-100">
             <div className="text-4xl font-bold text-blue-600 mb-2">100+</div>

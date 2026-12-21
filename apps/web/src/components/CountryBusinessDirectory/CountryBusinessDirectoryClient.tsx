@@ -139,7 +139,7 @@ export default function CountryBusinessDirectoryClient({
               <h3 className="font-bold text-gray-900 mb-1">⚠️ Stay Safe Online</h3>
               <p className="text-sm text-gray-700">
                 Always verify business details before paying or sharing personal information. Look for the "Verified ✓" badge.{" "}
-                <a href="/safety" className={`${accent.text} underline`}>Read safety tips</a>
+                <a href="/australia/safety" className={`${accent.text} underline`}>Read safety tips</a>
               </p>
             </div>
           </div>

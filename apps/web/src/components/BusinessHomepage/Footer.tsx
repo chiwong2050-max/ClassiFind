@@ -1,5 +1,6 @@
 // @ts-nocheck
 export function Footer({ business }) {
+  const country = business.country || "Australia";
   return (
     <footer className="bg-linear-to-r from-blue-600 to-purple-600 text-white py-12 mt-16">
       <div className="max-w-4xl mx-auto px-4 text-center">
@@ -57,7 +58,7 @@ export function Footer({ business }) {
         )}
 
         <p className="text-sm text-blue-100 mb-4">
-          ClassiFind – Free SEO-Optimized Business Homepages for Australia 🇦🇺
+          ClassiFind – Free SEO-Optimized Business Homepages for {country}
         </p>
 
         <div className="flex flex-wrap justify-center gap-4 text-sm text-blue-100">
@@ -78,7 +79,7 @@ export function Footer({ business }) {
         </div>
 
         <p className="text-xs text-blue-200 mt-6">
-          © 2025 ClassiFind • Supporting Australian Small Businesses
+          © 2025 ClassiFind • Supporting small businesses in {country}
         </p>
       </div>
     </footer>

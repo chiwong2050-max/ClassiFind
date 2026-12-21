@@ -1,18 +1,20 @@
 // @ts-nocheck
 import { Navigation, MapPin } from "lucide-react";
 
-const getServiceScopeLabel = (scope) => {
+const getServiceScopeLabel = (scope, country) => {
   const scopeLabels = {
     local: "Local Service Areas",
     citywide: "Citywide Service",
     statewide: "Statewide Service",
-    countrywide: "Australia-Wide Service",
+    countrywide: `${country}-Wide Service`,
     global: "Global/Online Service",
   };
   return scopeLabels[scope] || "Service Area";
 };
 
 export function ServiceAreaSection({ business, serviceRegions }) {
+  const country = business.country || "Australia";
+
   if (!business.service_scope && serviceRegions.length === 0) {
     return null;
   }
@@ -22,7 +24,7 @@ export function ServiceAreaSection({ business, serviceRegions }) {
       <div className="flex items-center mb-4">
         <Navigation size={24} className="text-blue-600 mr-3" />
         <h2 className="text-2xl font-bold text-gray-900">
-          {getServiceScopeLabel(business.service_scope)}
+          {getServiceScopeLabel(business.service_scope, country)}
         </h2>
       </div>
 
@@ -53,7 +55,7 @@ export function ServiceAreaSection({ business, serviceRegions }) {
         </p>
       ) : business.service_scope === "countrywide" ? (
         <p className="text-gray-700 text-lg">
-          ✓ I service anywhere in Australia
+          ✓ I service anywhere in {country}
         </p>
       ) : business.service_scope === "global" ? (
         <p className="text-gray-700 text-lg">

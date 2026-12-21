@@ -218,6 +218,25 @@ export const getPublicAdPage = cache(async (id: string | number) => {
   return { listing, related };
 });
 
+/** Minimal fields needed for metadata on a business homepage page. */
+export async function getHomepageBusinessMeta(slug: string | number) {
+  const value = String(slug ?? "").trim();
+  const rows = /^\d+$/.test(value)
+    ? await sql`
+        SELECT id, slug, business_name, service_type, city, country, bio
+        FROM business_homepages
+        WHERE id = ${Number(value)}
+        LIMIT 1
+      `
+    : await sql`
+        SELECT id, slug, business_name, service_type, city, country, bio
+        FROM business_homepages
+        WHERE LOWER(slug) = LOWER(${value})
+        LIMIT 1
+      `;
+  return rows[0] || null;
+}
+
 /**
  * First page of public business homepages, mirroring GET /api/homepage/list.
  * business_homepages has no moderation status column, so every row is public.

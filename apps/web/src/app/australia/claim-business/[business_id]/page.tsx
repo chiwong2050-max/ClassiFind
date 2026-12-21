@@ -49,7 +49,7 @@ export default function ClaimBusinessPage({ params: __paramsPromise }) {
 
   const fetchBusiness = async () => {
     try {
-      const response = await fetch(`/api/homepage/${business_id}`);
+      const response = await fetch(`/api/homepage/${encodeURIComponent(String(business_id))}`);
       if (response.ok) {
         const data = await response.json();
         setBusiness(data.business ?? data);
@@ -106,31 +106,6 @@ export default function ClaimBusinessPage({ params: __paramsPromise }) {
     );
   }
 
-  if (!user) {
-    return (
-      <div className="min-h-screen bg-gray-50">
-        <Header user={user} userLoading={userLoading} />
-        <div className="max-w-4xl mx-auto px-4 py-20">
-          <div className="bg-white rounded-xl shadow-lg p-8 text-center">
-            <AlertTriangle className="mx-auto mb-4 text-orange-500" size={48} />
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              Sign In Required
-            </h2>
-            <p className="text-gray-600 mb-6">
-              You need to sign in to claim a business listing.
-            </p>
-            <a
-              href="/account/signin"
-              className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
-            >
-              Sign In to Continue
-            </a>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   if (!business) {
     return (
       <div className="min-h-screen bg-gray-50">
@@ -149,6 +124,31 @@ export default function ClaimBusinessPage({ params: __paramsPromise }) {
               className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
             >
               Search for a business to claim
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <Header user={user} userLoading={userLoading} />
+        <div className="max-w-4xl mx-auto px-4 py-20">
+          <div className="bg-white rounded-xl shadow-lg p-8 text-center">
+            <AlertTriangle className="mx-auto mb-4 text-orange-500" size={48} />
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Sign In Required
+            </h2>
+            <p className="text-gray-600 mb-6">
+              You need to sign in to claim a business listing.
+            </p>
+            <a
+              href="/account/signin"
+              className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              Sign In to Continue
             </a>
           </div>
         </div>
