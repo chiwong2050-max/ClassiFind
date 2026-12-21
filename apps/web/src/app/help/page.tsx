@@ -1,6 +1,25 @@
 // @ts-nocheck
 // ClassiFind Australia - Help Center page (server-rendered).
 // SEO is generated centrally in app/layout.tsx, so no canonical tag is added here.
+const HELP_BREADCRUMB_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://classifind.online/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Help",
+      item: "https://classifind.online/help",
+    },
+  ],
+};
+
 const FAQS = [
   {
     q: "How do I post an ad?",
@@ -27,6 +46,10 @@ const FAQS = [
 export default function HelpPage() {
   return (
     <div className="min-h-screen bg-gray-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HELP_BREADCRUMB_JSON_LD) }}
+      />
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-3xl mx-auto px-4 py-4 flex items-center">
           <a href="/" className="flex items-center">
@@ -37,6 +60,16 @@ export default function HelpPage() {
       </header>
 
       <main className="max-w-3xl mx-auto px-4 py-10">
+        <nav aria-label="Breadcrumb" className="mb-4 text-sm text-gray-500">
+          <ol className="flex items-center gap-2">
+            <li>
+              <a href="/" className="hover:text-blue-600">Home</a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-gray-700">Help</li>
+          </ol>
+        </nav>
+
         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">Help Center</h1>
 
         <div className="space-y-4">

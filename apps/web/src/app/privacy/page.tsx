@@ -2,10 +2,33 @@
 // ClassiFind Australia - Privacy Policy page (server-rendered).
 // SEO (title/description/canonical/noindex) is generated centrally in app/layout.tsx
 // from lib/seo-pages.ts, so this page intentionally adds no <link rel="canonical">.
+const PRIVACY_BREADCRUMB_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://classifind.online/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Privacy",
+      item: "https://classifind.online/privacy",
+    },
+  ],
+};
+
 export default function PrivacyPage() {
   const updated = "December 2026";
   return (
     <div className="min-h-screen bg-gray-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(PRIVACY_BREADCRUMB_JSON_LD) }}
+      />
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-3xl mx-auto px-4 py-4 flex items-center">
           <a href="/" className="flex items-center">
@@ -16,6 +39,16 @@ export default function PrivacyPage() {
       </header>
 
       <main className="max-w-3xl mx-auto px-4 py-10">
+        <nav aria-label="Breadcrumb" className="mb-4 text-sm text-gray-500">
+          <ol className="flex items-center gap-2">
+            <li>
+              <a href="/" className="hover:text-blue-600">Home</a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-gray-700">Privacy</li>
+          </ol>
+        </nav>
+
         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">Privacy Policy</h1>
         <p className="text-sm text-gray-500 mb-8">Last updated: {updated}</p>
 

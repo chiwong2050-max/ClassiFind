@@ -3,10 +3,43 @@
 
 import { Shield, AlertTriangle, CheckCircle, FileText } from "lucide-react";
 
+const TERMS_BREADCRUMB_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://classifind.online/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Terms",
+      item: "https://classifind.online/terms",
+    },
+  ],
+};
+
 export default function TermsOfService() {
   return (
     <div className="min-h-screen bg-gray-50 py-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(TERMS_BREADCRUMB_JSON_LD) }}
+      />
       <div className="max-w-4xl mx-auto px-4">
+        <nav aria-label="Breadcrumb" className="mb-4 text-sm text-gray-500">
+          <ol className="flex items-center gap-2">
+            <li>
+              <a href="/" className="hover:text-blue-600">Home</a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-gray-700">Terms</li>
+          </ol>
+        </nav>
+
         {/* Enhanced Header */}
         <div className="bg-white rounded-xl shadow-lg p-8 mb-8">
           <div className="flex items-center mb-6">
