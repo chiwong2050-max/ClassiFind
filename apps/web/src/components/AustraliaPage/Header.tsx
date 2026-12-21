@@ -44,7 +44,7 @@ export function Header({ user, userLoading, country = "australia" }) {
                 className="h-12 w-12 mr-3"
               />
               <div>
-                <h1 className="text-2xl font-bold text-blue-600">ClassiFind</h1>
+                <div className="text-2xl font-bold text-blue-600">ClassiFind</div>
                 <p className="text-xs text-gray-600">
                   Global Business Directory
                 </p>

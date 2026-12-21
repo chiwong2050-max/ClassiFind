@@ -106,6 +106,10 @@ const PAGES: Record<string, { title: string; description: string; noindex?: bool
     title: "Privacy Policy | ClassiFind Australia",
     description: "How ClassiFind Australia collects, uses and protects your data: account email, ads you post, messages, basic visit statistics, cookies, and how to ask us to remove your data.",
   },
+  "/lifetime-deal": {
+    title: "Lifetime Deal | ClassiFind Australia",
+    description: "Get lifetime access to ClassiFind premium business homepage features for one payment: custom URLs, unlimited photos, priority ranking and no monthly fees.",
+  },
   "/about": {
     title: "About ClassiFind | Free Classifieds & Local Business Directory",
     description: "ClassiFind is a free classifieds and local business directory for Australia. Post and browse ads at no cost, and find local service providers and product sellers by city and category.",
