@@ -1,10 +1,33 @@
 // @ts-nocheck
 // ClassiFind Australia - Contact page (server-rendered).
 // SEO is generated centrally in app/layout.tsx, so no canonical tag is added here.
+const CONTACT_BREADCRUMB_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://classifind.online/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Contact",
+      item: "https://classifind.online/contact",
+    },
+  ],
+};
+
 export default function ContactPage() {
   const email = "support@classifind.online";
   return (
     <div className="min-h-screen bg-gray-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(CONTACT_BREADCRUMB_JSON_LD) }}
+      />
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-3xl mx-auto px-4 py-4 flex items-center">
           <a href="/" className="flex items-center">
@@ -15,6 +38,16 @@ export default function ContactPage() {
       </header>
 
       <main className="max-w-3xl mx-auto px-4 py-10">
+        <nav aria-label="Breadcrumb" className="mb-4 text-sm text-gray-500">
+          <ol className="flex items-center gap-2">
+            <li>
+              <a href="/" className="hover:text-blue-600">Home</a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-gray-700">Contact</li>
+          </ol>
+        </nav>
+
         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">Contact Us</h1>
 
         <div className="space-y-6 bg-white rounded-xl border border-gray-100 shadow-xs p-6 sm:p-8 text-gray-700 leading-relaxed">

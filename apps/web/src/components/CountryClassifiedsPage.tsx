@@ -39,6 +39,7 @@ function locationOf(listing, fallback) {
 export default function CountryClassifiedsPage({
   countryKey,
   countryName,
+  countrySlug = countryName.toLowerCase().replace(/ /g, "-"),
   emoji,
   heroTitle,
   heroHighlight,
@@ -88,8 +89,31 @@ export default function CountryClassifiedsPage({
     setDidFilter(true);
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://classifind.online/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: countryName,
+        item: `https://classifind.online/${countrySlug}`,
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Header */}
       <header className="bg-white shadow-xs border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -113,6 +137,15 @@ export default function CountryClassifiedsPage({
               </div>
             </div>
           </div>
+          <nav aria-label="Breadcrumb" className="mt-3 text-sm text-gray-500">
+            <ol className="flex items-center gap-2">
+              <li>
+                <a href="/" className="hover:text-blue-600">Home</a>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-gray-700">{countryName}</li>
+            </ol>
+          </nav>
         </div>
       </header>
 
