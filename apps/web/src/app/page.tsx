@@ -103,8 +103,8 @@ export default function GlobalHomePage() {
       path: "/spain",
       businessCount: "",
       description: "Empresas españolas de calidad",
-      status: "ready",
-      launchWeek: "Ready",
+      status: "live",
+      launchWeek: "Live",
     },
     {
       name: "Italy",
@@ -112,8 +112,8 @@ export default function GlobalHomePage() {
       path: "/italy",
       businessCount: "",
       description: "Eccellenza italiana - Italian craftsmanship",
-      status: "ready",
-      launchWeek: "Ready",
+      status: "live",
+      launchWeek: "Live",
     },
 
     // Phase 3 - Asian Markets - Singapore now live, others ready
@@ -123,8 +123,8 @@ export default function GlobalHomePage() {
       path: "/hong-kong",
       businessCount: "",
       description: "International business gateway to Asia",
-      status: "ready",
-      launchWeek: "Ready",
+      status: "live",
+      launchWeek: "Live",
     },
     {
       name: "Japan",
@@ -132,8 +132,8 @@ export default function GlobalHomePage() {
       path: "/japan",
       businessCount: "",
       description: "日本の優れたサービス - Japanese excellence",
-      status: "ready",
-      launchWeek: "Ready",
+      status: "live",
+      launchWeek: "Live",
     },
     {
       name: "South Korea",
@@ -141,8 +141,8 @@ export default function GlobalHomePage() {
       path: "/south-korea",
       businessCount: "",
       description: "한국의 혁신적인 비즈니스",
-      status: "ready",
-      launchWeek: "Ready",
+      status: "live",
+      launchWeek: "Live",
     },
 
     // Phase 4 - Additional Major Markets - NOW READY WITH AI
@@ -152,8 +152,8 @@ export default function GlobalHomePage() {
       path: "/brazil",
       businessCount: "",
       description: "Negócios brasileiros de qualidade",
-      status: "ready",
-      launchWeek: "Ready",
+      status: "live",
+      launchWeek: "Live",
     },
     {
       name: "Mexico",
@@ -161,8 +161,8 @@ export default function GlobalHomePage() {
       path: "/mexico",
       businessCount: "",
       description: "Empresas mexicanas de confianza",
-      status: "ready",
-      launchWeek: "Ready",
+      status: "live",
+      launchWeek: "Live",
     },
     {
       name: "India",
@@ -170,8 +170,8 @@ export default function GlobalHomePage() {
       path: "/india",
       businessCount: "",
       description: "भारतीय व्यापार निर्देशिका",
-      status: "ready",
-      launchWeek: "Ready",
+      status: "live",
+      launchWeek: "Live",
     },
   ];
 

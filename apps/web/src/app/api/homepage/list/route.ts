@@ -9,6 +9,7 @@ async function GET(request) {
     const { searchParams } = new URL(request.url);
     const serviceType = searchParams.get("serviceType");
     const city = searchParams.get("city");
+    const country = searchParams.get("country");
     const search = searchParams.get("search");
     const featured = searchParams.get("featured");
     const serviceScope = searchParams.get("serviceScope");
@@ -19,13 +20,19 @@ async function GET(request) {
     const params = [];
     let paramIndex = 1;
 
+    if (country) {
+      query += ` AND country = $${paramIndex}`;
+      params.push(country);
+      paramIndex++;
+    }
+
     if (serviceType) {
       query += ` AND service_type = $${paramIndex}`;
       params.push(serviceType);
       paramIndex++;
     }
 
-    if (city && city !== "All Australia") {
+    if (city && city !== "All Australia" && city !== "All Cities") {
       query += ` AND city = $${paramIndex}`;
       params.push(city);
       paramIndex++;

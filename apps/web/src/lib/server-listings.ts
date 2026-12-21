@@ -19,6 +19,7 @@ export type HomepageBusinessFilters = {
   serviceType?: string;
   city?: string;
   search?: string;
+  country?: string;
   featured?: boolean;
   serviceScope?: string;
   limit?: number;
@@ -229,13 +230,17 @@ export async function getHomepageBusinesses(
 
   // Only the card fields the country pages render, never contact details.
   let query =
-    "SELECT id, slug, business_name, service_type, city, bio, profile_pic, verified, featured, view_count FROM business_homepages WHERE 1=1";
+    "SELECT id, slug, business_name, service_type, city, country, bio, profile_pic, verified, featured, view_count FROM business_homepages WHERE 1=1";
   const params: unknown[] = [];
 
   const add = (value: unknown) => {
     params.push(value);
     return `$${params.length}`;
   };
+
+  if (filters.country) {
+    query += ` AND country = ${add(filters.country)}`;
+  }
 
   if (filters.serviceType) {
     query += ` AND service_type = ${add(filters.serviceType)}`;

@@ -52,12 +52,13 @@ export default function ClaimBusinessPage({ params: __paramsPromise }) {
       const response = await fetch(`/api/homepage/${business_id}`);
       if (response.ok) {
         const data = await response.json();
-        setBusiness(data.business);
+        setBusiness(data.business ?? data);
       } else {
-        window.location.href = "/australia";
+        setBusiness(null);
       }
     } catch (error) {
       console.error("Error fetching business:", error);
+      setBusiness(null);
     } finally {
       setLoading(false);
     }
@@ -72,7 +73,7 @@ export default function ClaimBusinessPage({ params: __paramsPromise }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          business_id: parseInt(business_id),
+          business_id: parseInt(String(business?.id ?? business_id), 10),
           verification_method: verificationMethod,
           contact_name: formData.contact_name,
           contact_email: formData.contact_email,
@@ -135,10 +136,20 @@ export default function ClaimBusinessPage({ params: __paramsPromise }) {
       <div className="min-h-screen bg-gray-50">
         <Header user={user} userLoading={userLoading} />
         <div className="max-w-4xl mx-auto px-4 py-20">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold text-gray-900">
+          <div className="bg-white rounded-xl shadow-lg p-8 text-center">
+            <AlertTriangle className="mx-auto mb-4 text-orange-500" size={48} />
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">
               Business not found
             </h2>
+            <p className="text-gray-600 mb-6">
+              We couldn&apos;t find that business listing. It may have been removed or the link may be incorrect.
+            </p>
+            <a
+              href="/australia/claim"
+              className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              Search for a business to claim
+            </a>
           </div>
         </div>
       </div>

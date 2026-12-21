@@ -26,10 +26,19 @@ import { ShareModal } from "@/components/BusinessHomepage/ShareModal";
 import { StructuredData } from "@/components/BusinessHomepage/StructuredData";
 import { LoadingState } from "@/components/BusinessHomepage/LoadingState";
 import { ErrorState } from "@/components/BusinessHomepage/ErrorState";
+import { useEffect } from "react";
 
 export default function BusinessHomepageClient({ slug }) {
   const { business, loading, error } = useBusinessHomepage(slug);
   const { showShareModal, setShowShareModal, handleShare } = useShareModal();
+
+  useEffect(() => {
+    if (!business) return;
+    const country = business.country || "Australia";
+    const name = business.business_name || "Business";
+    const city = business.city ? ` in ${business.city}` : "";
+    document.title = `${name} - ${business.service_type || "Business"}${city} | ${country} | ClassiFind`;
+  }, [business]);
 
   if (loading) {
     return <LoadingState />;

@@ -14,7 +14,7 @@ export default async function USAPage() {
   let initialListings = [];
 
   const [businessesResult, listingsResult] = await Promise.allSettled([
-    getHomepageBusinesses({ limit: 12 }),
+    getHomepageBusinesses({ limit: 12, country: "United States" }),
     getPublicListings({ country: "United States", limit: 12 }),
   ]);
 

@@ -149,6 +149,9 @@ export default function ClaimListingSearch({
                       </span>
                     ) : null}
                   </p>
+                  {business.country ? (
+                    <p className="text-xs text-gray-400 mt-1">{business.country}</p>
+                  ) : null}
                 </div>
 
                 {claimed ? (

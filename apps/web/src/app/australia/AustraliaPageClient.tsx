@@ -43,6 +43,7 @@ export default function AustraliaPage({
     try {
       const params = new URLSearchParams();
       params.append("limit", "12");
+      params.append("country", "Australia");
       if (selectedCity !== "All Cities") {
         params.append("city", selectedCity);
       }

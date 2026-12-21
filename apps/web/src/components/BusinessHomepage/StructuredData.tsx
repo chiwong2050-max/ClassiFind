@@ -9,20 +9,21 @@ export function StructuredData({
 }) {
   if (!business) return null;
 
+  const country = business.country || "Australia";
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: business.business_name,
     description:
       business.bio ||
-      `${business.business_name} provides ${displayServiceType} services in ${business.city}, Australia`,
+      `${business.business_name} provides ${displayServiceType} services in ${business.city}, ${country}`,
     image: business.profile_pic || "https://classifind.online/logo.png",
     telephone: business.phone,
     email: business.email,
     address: {
       "@type": "PostalAddress",
       addressLocality: business.city,
-      addressCountry: business.country || "Australia",
+      addressCountry: country,
     },
     geo: {
       "@type": "GeoCoordinates",

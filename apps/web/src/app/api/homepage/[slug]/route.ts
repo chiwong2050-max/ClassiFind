@@ -7,12 +7,19 @@ import sql from "@/app/api/utils/sql";
 async function GET(request, { params }) {
   try {
     const { slug } = params;
+    const isNumericId = /^\d+$/.test(String(slug || ""));
 
-    const result = await sql`
-      SELECT * FROM business_homepages
-      WHERE LOWER(slug) = LOWER(${slug})
-      LIMIT 1
-    `;
+    const result = isNumericId
+      ? await sql`
+          SELECT * FROM business_homepages
+          WHERE id = ${Number(slug)}
+          LIMIT 1
+        `
+      : await sql`
+          SELECT * FROM business_homepages
+          WHERE LOWER(slug) = LOWER(${slug})
+          LIMIT 1
+        `;
 
     if (result.length === 0) {
       return Response.json({ error: "Homepage not found" }, { status: 404 });
