@@ -6,6 +6,7 @@
 import { useEffect, useState } from "react";
 import { notFound } from "next/navigation";
 import { MapPin, Calendar, Mail, Phone, ArrowLeft } from "lucide-react";
+import { citySlugForName } from "@/lib/seo-pages";
 
 function parseJson(value, fallback) {
   if (value === null || value === undefined) return fallback;
@@ -30,14 +31,25 @@ function locationOf(listing) {
   return [listing.city, listing.state].filter(Boolean).join(", ") || "Australia";
 }
 
-export default function ListingDetail({ id, categorySlug }) {
-  const [listing, setListing] = useState(null);
-  const [related, setRelated] = useState([]);
-  const [status, setStatus] = useState("loading"); // loading | ok | missing
+export default function ListingDetail({
+  id,
+  categorySlug,
+  initialListing,
+  initialRelated,
+}) {
+  // The server page passes the ad it already looked up, so the title, H1 and
+  // breadcrumb are in the HTML before the interactive parts hydrate.
+  const hasInitialListing = Boolean(initialListing);
+  const [listing, setListing] = useState(initialListing || null);
+  const [related, setRelated] = useState(
+    Array.isArray(initialRelated) ? initialRelated : [],
+  );
+  const [status, setStatus] = useState(hasInitialListing ? "ok" : "loading"); // loading | ok | missing
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [showContact, setShowContact] = useState(false);
 
   useEffect(() => {
+    if (initialListing) return;
     let alive = true;
     setStatus("loading");
     fetch(`/api/listings/${id}`)
@@ -63,7 +75,7 @@ export default function ListingDetail({ id, categorySlug }) {
     return () => {
       alive = false;
     };
-  }, [id]);
+  }, [id, initialListing]);
 
   if (status === "missing") {
     notFound();
@@ -86,6 +98,10 @@ export default function ListingDetail({ id, categorySlug }) {
   const specKeys = specs && typeof specs === "object" ? Object.keys(specs) : [];
   const catSlug = listing.category_slug || categorySlug;
   const backHref = catSlug ? `/australia/${catSlug}` : "/australia";
+  const citySlug = citySlugForName(listing.city);
+  const cityCategoryHref =
+    citySlug && catSlug ? `/australia/${citySlug}/${catSlug}` : null;
+  const categoryLabel = listing.category_name || catSlug || "ads";
 
   const nextImage = () =>
     setCurrentImageIndex((p) => (imageList.length ? (p + 1) % imageList.length : 0));
@@ -113,7 +129,10 @@ export default function ListingDetail({ id, categorySlug }) {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 py-8">
-        <nav className="flex items-center space-x-2 text-sm text-gray-500 mb-6 flex-wrap">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center space-x-2 text-sm text-gray-500 mb-3 flex-wrap"
+        >
           <a href="/" className="hover:text-blue-600">Home</a>
           <span>/</span>
           <a href="/australia" className="hover:text-blue-600">Australia</a>
@@ -121,13 +140,36 @@ export default function ListingDetail({ id, categorySlug }) {
             <>
               <span>/</span>
               <a href={backHref} className="hover:text-blue-600">
-                {listing.category_name || catSlug}
+                {categoryLabel}
               </a>
             </>
           ) : null}
           <span>/</span>
-          <span className="text-gray-700">Listing Details</span>
+          <span className="text-gray-700" aria-current="page">
+            {listing.title}
+          </span>
         </nav>
+
+        {catSlug || cityCategoryHref ? (
+          <div className="flex flex-wrap gap-2 text-sm mb-6">
+            {catSlug ? (
+              <a
+                href={backHref}
+                className="inline-flex items-center rounded-full bg-white border border-gray-200 px-3 py-1 text-blue-600 hover:border-blue-300 hover:bg-blue-50"
+              >
+                All {categoryLabel} ads
+              </a>
+            ) : null}
+            {cityCategoryHref ? (
+              <a
+                href={cityCategoryHref}
+                className="inline-flex items-center rounded-full bg-white border border-gray-200 px-3 py-1 text-blue-600 hover:border-blue-300 hover:bg-blue-50"
+              >
+                {categoryLabel} in {listing.city}
+              </a>
+            ) : null}
+          </div>
+        ) : null}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
@@ -203,7 +245,10 @@ export default function ListingDetail({ id, categorySlug }) {
                     {listing.created_at ? (
                       <span className="flex items-center">
                         <Calendar size={16} className="mr-1" />
-                        Posted {new Date(listing.created_at).toLocaleDateString("en-AU")}
+                        Posted{" "}
+                        {new Date(listing.created_at).toLocaleDateString("en-AU", {
+                          timeZone: "Australia/Sydney",
+                        })}
                       </span>
                     ) : null}
                   </div>
@@ -321,7 +366,9 @@ export default function ListingDetail({ id, categorySlug }) {
             {related.length > 0 ? (
               <div className="bg-white rounded-xl shadow-xs border border-gray-100 p-6">
                 <h3 className="text-lg font-bold text-gray-800 mb-4">
-                  Similar listings
+                  {listing.category_name
+                    ? `More ads in ${listing.category_name}`
+                    : "Similar listings"}
                 </h3>
                 <div className="space-y-4">
                   {related.map((r) => (

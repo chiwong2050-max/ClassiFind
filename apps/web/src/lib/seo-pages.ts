@@ -156,6 +156,23 @@ const PAGES: Record<string, { title: string; description: string; noindex?: bool
 
 export type PageSeo = { path: string; canonical: string; title: string; description: string; placeholder: boolean; noindex: boolean };
 
+// Ad detail pages use the ad's own title in <title>. Keep the tag near 65
+// characters by shortening only the ad part, never the brand suffix.
+export function adTitleTag(title: string): string {
+  const suffix = " | ClassiFind Australia";
+  const clean = String(title || "").replace(/\s+/g, " ").trim() || "Ad";
+  const max = 65 - suffix.length;
+  if (clean.length <= max) return clean + suffix;
+  return clean.slice(0, max - 3).trimEnd() + "..." + suffix;
+}
+
+// Reverse lookup for ad pages that only know the city name from the database.
+export function citySlugForName(city: string): string | undefined {
+  const wanted = String(city || "").trim().toLowerCase();
+  if (!wanted) return undefined;
+  return Object.keys(CITIES).find((slug) => CITIES[slug].toLowerCase() === wanted);
+}
+
 export function normalisePath(p: string): string {
   if (!p) return "/";
   p = p.split("?")[0].split("#")[0];

@@ -4,6 +4,7 @@
 // Shows live database ads via /api/listings, or a clear "No ads here yet" state.
 // No hard-coded sample ads.
 import { useEffect, useState } from "react";
+import { CATS } from "@/lib/seo-pages";
 
 function firstImage(images) {
   try {
@@ -77,6 +78,37 @@ export default function CategoryListings({
   const heading = cityName ? `${name} in ${cityName}` : `${name} in Australia`;
   const adHref = (l) => `/australia/${l.category_slug || categorySlug}/${l.id}`;
 
+  const categoryPath = categorySlug ? `/${categorySlug}` : "";
+  const pagePath = citySlug
+    ? `/australia/${citySlug}${categoryPath}`
+    : `/australia${categoryPath}`;
+  const breadcrumbItems = [
+    { name: "Home", url: "https://classifind.online/" },
+    { name: "Australia", url: "https://classifind.online/australia" },
+    ...(citySlug
+      ? [
+          {
+            name: cityName || titleCase(citySlug),
+            url: `https://classifind.online/australia/${citySlug}`,
+          },
+        ]
+      : []),
+    { name, url: `https://classifind.online${pagePath}` },
+  ];
+  const breadcrumbData = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbItems.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+  const relatedCategories = citySlug
+    ? Object.entries(CATS).filter(([slug]) => slug !== categorySlug)
+    : [];
+
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="bg-white shadow-lg border-b border-gray-200">
@@ -95,7 +127,10 @@ export default function CategoryListings({
       </header>
 
       <main className="max-w-7xl mx-auto px-4 py-8">
-        <nav className="flex items-center space-x-2 text-sm text-gray-500 mb-6 flex-wrap">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center space-x-2 text-sm text-gray-500 mb-6 flex-wrap"
+        >
           <a href="/" className="hover:text-blue-600">Home</a>
           <span>/</span>
           <a href="/australia" className="hover:text-blue-600">Australia</a>
@@ -108,8 +143,13 @@ export default function CategoryListings({
               <span>/</span>
             </>
           ) : null}
-          <span className="text-gray-700">{name}</span>
+          <span className="text-gray-700" aria-current="page">{name}</span>
         </nav>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
+        />
 
         <h1 className="text-3xl font-bold text-gray-900 mb-2">{heading}</h1>
         <p className="text-gray-600 mb-8">
@@ -177,6 +217,25 @@ export default function CategoryListings({
             })}
           </div>
         )}
+
+        {relatedCategories.length > 0 ? (
+          <section className="mt-12">
+            <h2 className="text-xl font-bold text-gray-900 mb-4">
+              Related categories in {cityName || titleCase(citySlug)}
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {relatedCategories.map(([slug, categoryName]) => (
+                <a
+                  key={slug}
+                  href={`/australia/${citySlug}/${slug}`}
+                  className="bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50 hover:border-blue-300 transition-colors"
+                >
+                  {categoryName}
+                </a>
+              ))}
+            </div>
+          </section>
+        ) : null}
       </main>
     </div>
   );
