@@ -15,6 +15,31 @@ import { Header } from "@/components/AustraliaPage/Header";
 import { Footer } from "@/components/AustraliaPage/Footer";
 import useUser from "@/utils/useUser";
 
+const BROWSE_BREADCRUMB_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://classifind.online/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Australia",
+      item: "https://classifind.online/australia",
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Browse Businesses",
+      item: "https://classifind.online/australia/browse",
+    },
+  ],
+};
+
 export default function BrowsePage() {
   const { data: user, loading: userLoading } = useUser();
   const [businesses, setBusinesses] = useState([]);
@@ -137,6 +162,10 @@ export default function BrowsePage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(BROWSE_BREADCRUMB_JSON_LD) }}
+      />
       <Header user={user} userLoading={userLoading} />
 
       {/* Hero Section */}
@@ -153,16 +182,21 @@ export default function BrowsePage() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Breadcrumb */}
-        <nav className="flex items-center space-x-2 text-sm text-gray-500 mb-6">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center space-x-2 text-sm text-gray-500 mb-6"
+        >
           <a href="/" className="hover:text-blue-600">
             Home
           </a>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <a href="/australia" className="hover:text-blue-600">
             Australia
           </a>
-          <span>/</span>
-          <span className="text-gray-700">Browse</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-gray-700">
+            Browse
+          </span>
         </nav>
 
         {/* Search Bar */}

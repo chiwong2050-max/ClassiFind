@@ -90,6 +90,38 @@ const PAGES: Record<string, { title: string; description: string; noindex?: bool
     title: "Post a Free Ad | ClassiFind Australia",
     description: "Post your classified ad for free on ClassiFind Australia. Choose a category, add photos and reach buyers across Australia.",
   },
+  "/uk/post-ad": {
+    title: "Post a Free Ad | ClassiFind UK",
+    description: "Post your classified ad for free on ClassiFind UK. Choose a category, add photos and your contact details, then publish it in minutes.",
+  },
+  "/usa/post-ad": {
+    title: "Post a Free Ad | ClassiFind USA",
+    description: "Post your classified ad for free on ClassiFind USA. Choose a category, add photos and your contact details, then publish it in minutes.",
+  },
+  "/canada/post-ad": {
+    title: "Post a Free Ad | ClassiFind Canada",
+    description: "Post your classified ad for free on ClassiFind Canada. Choose a category, add photos and your contact details, then publish it in minutes.",
+  },
+  "/new-zealand/post-ad": {
+    title: "Post a Free Ad | ClassiFind New Zealand",
+    description: "Post your classified ad for free on ClassiFind New Zealand. Choose a category, add photos and your contact details, then publish it in minutes.",
+  },
+  "/france/post-ad": {
+    title: "Post a Free Ad | ClassiFind France",
+    description: "Post your classified ad for free on ClassiFind France. Choose a category, add photos and your contact details, then publish it in minutes.",
+  },
+  "/germany/post-ad": {
+    title: "Post a Free Ad | ClassiFind Germany",
+    description: "Post your classified ad for free on ClassiFind Germany. Choose a category, add photos and your contact details, then publish it in minutes.",
+  },
+  "/netherlands/post-ad": {
+    title: "Post a Free Ad | ClassiFind Netherlands",
+    description: "Post your classified ad for free on ClassiFind Netherlands. Choose a category, add photos and your contact details, then publish it in minutes.",
+  },
+  "/singapore/post-ad": {
+    title: "Post a Free Ad | ClassiFind Singapore",
+    description: "Post your classified ad for free on ClassiFind Singapore. Choose a category, add photos and your contact details, then publish it in minutes.",
+  },
   "/australia/safety": {
     title: "Safety Guide - ClassiFind Australia",
     description: "Essential safety tips for buying and selling on ClassiFind. Protect yourself from scams, fraud and dangerous meetups when using online classifieds.",

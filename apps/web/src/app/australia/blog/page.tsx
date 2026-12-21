@@ -16,6 +16,31 @@ import { useState, useEffect } from "react";
 import { generateSEOMetadata } from "@/components/SEO";
 import { getAussielooUrl, trackAussielooClick } from "@/utils/aussieloo-promo";
 
+const BLOG_BREADCRUMB_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://classifind.online/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Australia",
+      item: "https://classifind.online/australia",
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Blog",
+      item: "https://classifind.online/australia/blog",
+    },
+  ],
+};
+
 export default function BlogPage() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -197,6 +222,10 @@ export default function BlogPage() {
         <meta name="description" content={seoData.description} />
         <meta name="keywords" content={seoData.keywords} />
       </head>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(BLOG_BREADCRUMB_JSON_LD) }}
+      />
 
       {/* Header */}
       <header className="bg-white shadow-lg border-b border-gray-200">
@@ -212,9 +241,9 @@ export default function BlogPage() {
               <div className="flex items-center">
                 <Globe className="text-blue-600 mr-3" size={32} />
                 <div>
-                  <h1 className="text-2xl font-bold text-blue-600">
+                  <div className="text-2xl font-bold text-blue-600">
                     ClassiFind
-                  </h1>
+                  </div>
                   <p className="text-xs text-gray-600">classifind.online</p>
                 </div>
               </div>
@@ -235,16 +264,19 @@ export default function BlogPage() {
 
       <main className="max-w-7xl mx-auto px-4 py-8">
         {/* Breadcrumb */}
-        <nav className="flex items-center space-x-2 text-sm text-gray-500 mb-6">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center space-x-2 text-sm text-gray-500 mb-6"
+        >
           <a href="/" className="hover:text-blue-600">
             Home
           </a>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <a href="/australia" className="hover:text-blue-600">
             Australia
           </a>
-          <span>/</span>
-          <span className="text-gray-700 flex items-center">
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-gray-700 flex items-center">
             <BookOpen size={16} className="mr-1" />
             Blog
           </span>

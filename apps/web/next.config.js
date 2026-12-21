@@ -34,8 +34,9 @@ const COUNTRY_HOME_LINKS = [
 ];
 
 // Shared pages that already exist once and work for every country.
+// post-ad is not here: /<country>/post-ad renders the ad form with its own
+// country title (see app/[country]/post-ad/page.tsx and seo-pages.ts).
 const COUNTRY_SHARED_PAGES = {
-  "post-ad": "/australia/post-ad",
   search: "/australia/search",
   safety: "/australia/safety",
   blog: "/australia/blog",

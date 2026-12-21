@@ -207,9 +207,9 @@ export default function PostAdPage() {
                 <a href="/" className="flex items-center">
                   <Globe className="text-blue-600 mr-3" size={32} />
                   <div>
-                    <h1 className="text-2xl font-bold text-blue-600">
+                    <div className="text-2xl font-bold text-blue-600">
                       ClassiFind
-                    </h1>
+                    </div>
                     <p className="text-xs text-gray-600">classifind.online</p>
                   </div>
                 </a>
@@ -422,9 +422,9 @@ export default function PostAdPage() {
               <a href="/" className="flex items-center">
                 <Globe className="text-blue-600 mr-3" size={32} />
                 <div>
-                  <h1 className="text-2xl font-bold text-blue-600">
+                  <div className="text-2xl font-bold text-blue-600">
                     ClassiFind
-                  </h1>
+                  </div>
                   <p className="text-xs text-gray-600">classifind.online</p>
                 </div>
               </a>
