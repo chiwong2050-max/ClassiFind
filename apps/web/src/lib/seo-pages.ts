@@ -311,7 +311,7 @@ export function pageSeo(rawPath: string): PageSeo {
   let description = "";
   if (seg[0] === "australia" && seg.length === 2 && CATS[seg[1]]) {
     const c = CATS[seg[1]];
-    title = `${c} - Free Classifieds in Australia | ClassiFind Australia`;
+    title = `${c} - Free Classifieds | ClassiFind Australia`;
     description = `Browse free ${c.toLowerCase()} classified ads across Australia. Post your ${c.toLowerCase()} ad for free on ClassiFind.`;
   } else if (seg[0] === "australia" && seg.length === 2 && CITIES[seg[1]]) {
     const city = CITIES[seg[1]];
@@ -322,7 +322,7 @@ export function pageSeo(rawPath: string): PageSeo {
   } else if (seg[0] === "australia" && seg.length === 3 && CITIES[seg[1]] && CATS[seg[2]]) {
     const city = CITIES[seg[1]];
     const c = CATS[seg[2]];
-    title = `${c} in ${city} - Free Classifieds | ClassiFind Australia`;
+    title = `${c} in ${city} | ClassiFind Australia`;
     description = `Browse free ${c.toLowerCase()} classified ads in ${city}, Australia. Post your own ${c.toLowerCase()} ad for free on ClassiFind.`;
   } else if (seg[0] === "australia" && seg.length === 3 && seg[1] === "jobs" && /^\d+$/.test(seg[2])) {
     title = `Job Ad ${seg[2]} | Jobs in Australia | ClassiFind Australia`;

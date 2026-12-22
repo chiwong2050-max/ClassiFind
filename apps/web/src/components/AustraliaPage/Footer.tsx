@@ -96,6 +96,8 @@ export function Footer({ country = "australia" }) {
               <img
                 src="/anything-uploads/e4b05696-eae5-456b-b199-a4dd5a59886d.png"
                 alt="ClassiFind Logo"
+                width={32}
+                height={32}
                 className="h-8 w-8 mr-2"
               />
               <span className="text-lg font-semibold">

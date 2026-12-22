@@ -91,6 +91,7 @@ export default function CountryBusinessDirectoryClient({
               <div className="flex-1">
                 <input
                   type="text"
+                  aria-label="Search businesses, services or products"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search for businesses, services, or products..."
@@ -98,6 +99,7 @@ export default function CountryBusinessDirectoryClient({
                 />
               </div>
               <select
+                aria-label="Filter by city"
                 value={selectedCity}
                 onChange={(e) => {
                   const v = e.target.value;
@@ -169,7 +171,7 @@ export default function CountryBusinessDirectoryClient({
               >
                 <div className="mb-4">
                   {business.profile_pic ? (
-                    <img src={business.profile_pic} alt={business.business_name} className="w-16 h-16 rounded-full object-cover mx-auto" />
+                    <img src={business.profile_pic} alt={business.business_name} width={64} height={64} className="w-16 h-16 rounded-full object-cover mx-auto" />
                   ) : (
                     <div className={`w-16 h-16 ${accent.soft} rounded-full flex items-center justify-center mx-auto`}>
                       <Globe className={accent.text} size={32} />

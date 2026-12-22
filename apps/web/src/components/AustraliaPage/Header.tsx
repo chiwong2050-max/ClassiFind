@@ -41,6 +41,8 @@ export function Header({ user, userLoading, country = "australia" }) {
               <img
                 src="/anything-uploads/e4b05696-eae5-456b-b199-a4dd5a59886d.png"
                 alt="ClassiFind Logo"
+                width={48}
+                height={48}
                 className="h-12 w-12 mr-3"
               />
               <div>
@@ -58,6 +60,8 @@ export function Header({ user, userLoading, country = "australia" }) {
               <img
                 src={countryConfig.flag}
                 alt={countryConfig.name}
+                width={32}
+                height={24}
                 className="w-8 h-6 rounded-sm mr-2"
               />
               <span className="text-lg font-semibold text-gray-700">
