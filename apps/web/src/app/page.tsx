@@ -575,6 +575,135 @@ export default function GlobalHomePage() {
             </div>
           </div>
         </div>
+
+        {/* Guidance for buyers, sellers and business owners */}
+        <section aria-labelledby="classifind-guidance" className="mb-20">
+          <div className="bg-white rounded-3xl shadow-lg border border-gray-100 p-8 sm:p-12">
+            <h3
+              id="classifind-guidance"
+              className="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-4"
+            >
+              How ClassiFind Works for Buyers, Sellers and Local Businesses
+            </h3>
+            <p className="text-center text-gray-600 text-lg mb-10 max-w-3xl mx-auto">
+              A quick guide to browsing, listing and staying safe, whether you
+              are shopping locally or running your own business.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-gray-600 leading-relaxed">
+              <div>
+                <h4 className="text-xl font-bold text-gray-900 mb-2">
+                  Browse by country and category
+                </h4>
+                <p>
+                  ClassiFind is a free directory organised by country, then by
+                  category. Pick a market such as{" "}
+                  <a
+                    href="/australia"
+                    className="text-blue-600 font-medium hover:underline"
+                  >
+                    Australia
+                  </a>
+                  ,{" "}
+                  <a
+                    href="/usa"
+                    className="text-blue-600 font-medium hover:underline"
+                  >
+                    the United States
+                  </a>
+                  ,{" "}
+                  <a
+                    href="/uk"
+                    className="text-blue-600 font-medium hover:underline"
+                  >
+                    the United Kingdom
+                  </a>{" "}
+                  or{" "}
+                  <a
+                    href="/canada"
+                    className="text-blue-600 font-medium hover:underline"
+                  >
+                    Canada
+                  </a>
+                  , then browse the categories to find local service
+                  providers, shops and private sellers. Country pages keep
+                  everything in one place, so you can look nearby or compare
+                  what is available in another market.{" "}
+                  <a
+                    href="/australia/browse"
+                    className="text-blue-600 font-medium hover:underline"
+                  >
+                    Browse Australian listings
+                  </a>{" "}
+                  to see how it works.
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-xl font-bold text-gray-900 mb-2">
+                  Get listed or post an ad
+                </h4>
+                <p>
+                  Business owners can add a business or{" "}
+                  <a
+                    href="/australia/post-ad"
+                    className="text-blue-600 font-medium hover:underline"
+                  >
+                    post a classified ad
+                  </a>{" "}
+                  for free. The listings that get results have a clear title, an
+                  honest description of what you offer, your suburb or city, a
+                  phone number or email you actually answer, and a few good
+                  photos. Buyers use those details to decide whether to contact
+                  you, so accuracy matters more than a long sales pitch.
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-xl font-bold text-gray-900 mb-2">
+                  Claim an existing listing
+                </h4>
+                <p>
+                  If your business is already in the directory,{" "}
+                  <a
+                    href="/australia/claim"
+                    className="text-blue-600 font-medium hover:underline"
+                  >
+                    claim the listing
+                  </a>{" "}
+                  so you can keep the address, opening hours and contact
+                  details correct, and reply to enquiries yourself.
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-xl font-bold text-gray-900 mb-2">
+                  Buy and sell safely
+                </h4>
+                <p>
+                  When buying or selling locally, meet in a public place, check
+                  the item before you pay, and never pay upfront to a stranger.
+                  If an offer feels rushed or too good to be true, walk away.
+                  Read the{" "}
+                  <a
+                    href="/australia/safety"
+                    className="text-blue-600 font-medium hover:underline"
+                  >
+                    Safety Guide
+                  </a>{" "}
+                  for more tips, and check{" "}
+                  <a
+                    href="/listing-policy/"
+                    className="text-blue-600 font-medium hover:underline"
+                  >
+                    What we can&apos;t list
+                  </a>{" "}
+                  before you post.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   );
