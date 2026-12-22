@@ -34,12 +34,11 @@ const COUNTRY_HOME_LINKS = [
 ];
 
 // Shared pages that already exist once and work for every country.
-// post-ad and build-website are not here: /<country>/post-ad and
-// /<country>/build-website render their pages with country titles
-// (see app/[country] and seo-pages.ts).
+// post-ad, build-website and safety are not here: /<country>/post-ad,
+// /<country>/build-website and /<country>/safety render their pages with
+// country titles (see app/[country] and seo-pages.ts).
 const COUNTRY_SHARED_PAGES = {
   search: "/australia/search",
-  safety: "/australia/safety",
   blog: "/australia/blog",
   dashboard: "/australia/dashboard",
 };

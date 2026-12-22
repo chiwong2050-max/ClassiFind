@@ -158,6 +158,38 @@ const PAGES: Record<string, { title: string; description: string; noindex?: bool
     title: "Safety Guide - ClassiFind Australia",
     description: "Essential safety tips for buying and selling on ClassiFind. Protect yourself from scams, fraud and dangerous meetups when using online classifieds.",
   },
+  "/uk/safety": {
+    title: "Safety Guide - ClassiFind UK",
+    description: "How to stay safe buying and selling on ClassiFind UK: meet in public places, watch for payment scams and report suspicious users.",
+  },
+  "/usa/safety": {
+    title: "Safety Guide - ClassiFind USA",
+    description: "How to stay safe buying and selling on ClassiFind USA: meet in public places, watch for payment scams and report suspicious users.",
+  },
+  "/canada/safety": {
+    title: "Safety Guide - ClassiFind Canada",
+    description: "How to stay safe buying and selling on ClassiFind Canada: meet in public places, watch for payment scams and report suspicious users.",
+  },
+  "/new-zealand/safety": {
+    title: "Safety Guide - ClassiFind New Zealand",
+    description: "How to stay safe buying and selling on ClassiFind New Zealand: meet in public places, watch for payment scams and report suspicious users.",
+  },
+  "/france/safety": {
+    title: "Safety Guide - ClassiFind France",
+    description: "How to stay safe buying and selling on ClassiFind France: meet in public places, watch for payment scams and report suspicious users.",
+  },
+  "/germany/safety": {
+    title: "Safety Guide - ClassiFind Germany",
+    description: "How to stay safe buying and selling on ClassiFind Germany: meet in public places, watch for payment scams and report suspicious users.",
+  },
+  "/netherlands/safety": {
+    title: "Safety Guide - ClassiFind Netherlands",
+    description: "How to stay safe buying and selling on ClassiFind Netherlands: meet in public places, watch for payment scams and report suspicious users.",
+  },
+  "/singapore/safety": {
+    title: "Safety Guide - ClassiFind Singapore",
+    description: "How to stay safe buying and selling on ClassiFind Singapore: meet in public places, watch for payment scams and report suspicious users.",
+  },
   "/australia/blog": {
     title: "ClassiFind Blog - Tips & Guides for Australian Classifieds",
     description: "Tips and guides for buying and selling safely on ClassiFind, Australia's free classifieds platform.",

@@ -126,6 +126,28 @@
   --default-ring-color: color-mix(in oklab, var(--color-blue-500) 50%, transparent);
 }
 
+/* Skip to content: hidden until it receives keyboard focus. */
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #1d4ed8;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: #1d4ed8;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
 @layer base {
   input::placeholder,
   textarea::placeholder {

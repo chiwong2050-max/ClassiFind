@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { headers } from "next/headers";
 import {
   Shield,
   AlertTriangle,
@@ -12,25 +13,64 @@ import {
   Car,
   MessageCircle,
 } from "lucide-react";
-import { generateSEOMetadata } from "@/components/SEO";
 
-export async function generateMetadata() {
-  return generateSEOMetadata({
-    title: "Safety Guide - ClassiFind Australia",
-    description:
-      "Essential safety tips for buying and selling on ClassiFind. Protect yourself from scams, fraud, and dangerous meetups when using online classifieds.",
-    keywords: [
-      "online safety",
-      "classified safety",
-      "scam prevention",
-      "safe transactions",
-      "Australia classifieds safety",
-    ],
-    url: "/australia/safety",
-  });
+// The same page is rendered for /australia/safety and the other country
+// sections (see app/[country]/safety), so the breadcrumb follows the URL.
+const COUNTRY_NAMES: Record<string, string> = {
+  australia: "Australia",
+  uk: "UK",
+  usa: "USA",
+  canada: "Canada",
+  "new-zealand": "New Zealand",
+  france: "France",
+  germany: "Germany",
+  netherlands: "Netherlands",
+  singapore: "Singapore",
+};
+
+async function safetyBreadcrumb() {
+  let slug = "australia";
+  try {
+    const pathname =
+      (await headers()).get("x-cf-pathname") || "/australia/safety";
+    const first = pathname.split("/").filter(Boolean)[0];
+    if (first && COUNTRY_NAMES[first]) slug = first;
+  } catch (e) {
+    // No request context (e.g. static rendering): default to Australia.
+  }
+  const countryName = COUNTRY_NAMES[slug];
+  return {
+    slug,
+    countryName,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://classifind.online/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: countryName,
+          item: `https://classifind.online/${slug}`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Safety Guide",
+          item: `https://classifind.online/${slug}/safety`,
+        },
+      ],
+    },
+  };
 }
 
-export default function SafetyPage() {
+export default async function SafetyPage() {
+  const breadcrumb = await safetyBreadcrumb();
   const safetyTips = [
     {
       icon: <MapPin className="text-blue-600" size={24} />,
@@ -99,7 +139,37 @@ export default function SafetyPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb.jsonLd) }}
+      />
       <div className="min-h-screen bg-gray-50">
+        <nav
+          aria-label="Breadcrumb"
+          className="max-w-4xl mx-auto px-4 pt-6 text-sm text-gray-500"
+        >
+          <ol className="flex flex-wrap items-center gap-2">
+            <li>
+              <a href="/" className="hover:text-blue-600">
+                Home
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <a
+                href={`/${breadcrumb.slug}`}
+                className="hover:text-blue-600"
+              >
+                {breadcrumb.countryName}
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-gray-700">
+              Safety Guide
+            </li>
+          </ol>
+        </nav>
+
         {/* Header */}
         <div className="bg-linear-to-r from-red-600 to-orange-600 text-white">
           <div className="max-w-4xl mx-auto px-4 py-12">

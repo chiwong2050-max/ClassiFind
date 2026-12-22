@@ -108,7 +108,19 @@ export async function generateMetadata() {
 }
 
 export default function Page(props) {
-  return (<html lang="en"><body>{<ClientPage {...props} />}<SiteFooter /></body></html>);
+  return (
+    <html lang="en">
+      <body>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <div id="main" tabIndex={-1}>
+          {<ClientPage {...props} />}
+        </div>
+        <SiteFooter />
+      </body>
+    </html>
+  );
 }
 
 import './global.css';
