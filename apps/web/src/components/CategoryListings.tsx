@@ -5,6 +5,7 @@
 // No hard-coded sample ads.
 import { useEffect, useState } from "react";
 import { CATS } from "@/lib/seo-pages";
+import { CATEGORY_GUIDES, FALLBACK_GUIDE } from "@/lib/category-guides";
 
 function firstImage(images) {
   try {
@@ -108,6 +109,22 @@ export default function CategoryListings({
   const relatedCategories = citySlug
     ? Object.entries(CATS).filter(([slug]) => slug !== categorySlug)
     : [];
+  const guide = CATEGORY_GUIDES[categorySlug] || FALLBACK_GUIDE;
+  const place = cityName || "Australia";
+  const meetText = cityName
+    ? `When you meet in ${cityName}, choose a busy public place, bring someone with you, check the item before paying, and never send money to someone you haven't met.`
+    : "When you meet a buyer or seller, choose a busy public place, bring someone with you, check the item before paying, and never send money to someone you haven't met.";
+  const guideLinks = [
+    { href: "/australia/post-ad", label: "Post a free ad" },
+    { href: "/australia/safety", label: "Safety guide" },
+    { href: "/australia/browse", label: "Browse businesses" },
+    { href: "/australia/claim", label: "Claim your business" },
+    { href: "/listing-policy/", label: "What can't be listed" },
+    citySlug
+      ? { href: `/australia/${citySlug}`, label: `All ads in ${cityName || titleCase(citySlug)}` }
+      : { href: "/australia", label: "All Australian cities" },
+    ...(citySlug ? [{ href: `/australia/${categorySlug}`, label: `${name} across Australia` }] : []),
+  ];
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -236,6 +253,30 @@ export default function CategoryListings({
             </div>
           </section>
         ) : null}
+
+        <section className="mt-12 bg-white rounded-xl border border-gray-100 p-6 sm:p-8">
+          <h2 className="text-xl font-bold text-gray-900 mb-3">
+            Buying and selling {name} in {place}
+          </h2>
+          <div className="space-y-3 text-gray-600 leading-relaxed">
+            <p>{guide.intro}</p>
+            <p>{guide.tips}</p>
+            <p>
+              {guide.safety} {meetText}
+            </p>
+          </div>
+          <div className="mt-5 pt-4 border-t border-gray-100 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+            {guideLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-blue-600 hover:text-blue-700 hover:underline"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );
