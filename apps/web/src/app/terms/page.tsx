@@ -24,7 +24,7 @@ const TERMS_BREADCRUMB_JSON_LD = {
 
 export default function TermsOfService() {
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <main className="min-h-screen bg-gray-50 py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(TERMS_BREADCRUMB_JSON_LD) }}
@@ -492,6 +492,6 @@ export default function TermsOfService() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

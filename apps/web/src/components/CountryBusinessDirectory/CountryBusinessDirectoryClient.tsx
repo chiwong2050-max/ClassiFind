@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import useUser from "@/utils/useUser";
 import { Header } from "@/components/AustraliaPage/Header";
 import { Footer } from "@/components/AustraliaPage/Footer";
@@ -49,6 +50,28 @@ export default function CountryBusinessDirectoryClient({
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCity, setSelectedCity] = useState("All Cities");
   const accent = accentMap[accentColor] || accentMap.blue;
+  const pathname = usePathname();
+  const countryPath = (pathname || "/").replace(/\/+$/, "");
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://classifind.online/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: countryName,
+        item: countryPath
+          ? `https://classifind.online${countryPath}`
+          : "https://classifind.online/",
+      },
+    ],
+  };
 
   const fetchBusinesses = async (overrides?: { city?: string; q?: string }) => {
     setLoading(true);
@@ -77,6 +100,10 @@ export default function CountryBusinessDirectoryClient({
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <Header user={user} userLoading={userLoading} />
 
       <div className={`bg-linear-to-r ${heroGradient} text-white py-16`}>
@@ -127,10 +154,10 @@ export default function CountryBusinessDirectoryClient({
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6">
-          <nav className="flex items-center space-x-2 text-sm text-gray-500">
+          <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-sm text-gray-500">
             <a href="/" className={`${accent.hover}`}>Home</a>
-            <span>/</span>
-            <span className="text-gray-700">{countryName}</span>
+            <span aria-hidden="true">/</span>
+            <span className="text-gray-700" aria-current="page">{countryName}</span>
           </nav>
         </div>
 
