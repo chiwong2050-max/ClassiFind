@@ -12,6 +12,11 @@ import SiteFooter from "@/components/SiteFooter";
 // self-host 10 Dec 2026: render on request (client pages use browser-only APIs, as on Anything)
 export const dynamic = "force-dynamic";
 
+// Tint mobile browser UI with the site's header/brand colour (blue-600).
+export const viewport = {
+  themeColor: "#2563eb",
+};
+
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const baseMetadata = {

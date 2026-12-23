@@ -21,6 +21,25 @@ import {
   Zap,
 } from "lucide-react";
 
+const CANADA_BREADCRUMB_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://classifind.online/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Canada",
+      item: "https://classifind.online/canada",
+    },
+  ],
+};
+
 export default function CanadaPage({ initialBusinesses = [], initialListings = [] }) {
   const { data: user, loading: userLoading } = useUser();
   // First page comes from the server page so the cards are in the HTML.
@@ -139,6 +158,10 @@ export default function CanadaPage({ initialBusinesses = [], initialListings = [
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(CANADA_BREADCRUMB_JSON_LD) }}
+      />
       <Header user={user} userLoading={userLoading} />
 
       {/* Hero Section */}
@@ -193,12 +216,12 @@ export default function CanadaPage({ initialBusinesses = [], initialListings = [
 
         {/* Breadcrumb */}
         <div className="mb-6">
-          <nav className="flex items-center space-x-2 text-sm text-gray-500">
+          <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-sm text-gray-500">
             <a href="/" className="hover:text-red-600">
               Home
             </a>
-            <span>/</span>
-            <span className="text-gray-700">Canada</span>
+            <span aria-hidden="true">/</span>
+            <span className="text-gray-700" aria-current="page">Canada</span>
           </nav>
         </div>
 
