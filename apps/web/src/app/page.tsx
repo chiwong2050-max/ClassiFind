@@ -191,6 +191,8 @@ export default function GlobalHomePage() {
               <img
                 src="/anything-uploads/e4b05696-eae5-456b-b199-a4dd5a59886d.png"
                 alt="ClassiFind Logo"
+                width={96}
+                height={96}
                 className="h-12 w-12 mr-3"
               />
               <div>
