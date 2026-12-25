@@ -25,6 +25,9 @@ function cfCleanSitemap(xml) {
     try { path = new URL(path).pathname; } catch (e) {}
     if (cfIsPlaceholderPath(path)) return "";
     if (/^\/account\//.test(path)) return ""; // sign-in/sign-up are noindex
+    // Also exclude any path that has /city/ in it (these are placeholder pages
+    // that show "Business Not Found" and should not be indexed)
+    if (/\/city\//.test(path)) return "";
     return block;
   });
 }

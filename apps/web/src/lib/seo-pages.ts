@@ -301,7 +301,8 @@ function titleCase(s: string) {
 
 export function pageSeo(rawPath: string): PageSeo {
   const path = normalisePath(rawPath);
-  const canonical = path === "/" ? SITE : SITE + path;
+  // Always use the apex host (classifind.online) never www.classifind.online
+  const canonical = path === "/" ? SITE : `${SITE}${path}`;
   const placeholder = isPlaceholder(path);
   const known = PAGES[path];
   if (known) return { path, canonical, title: known.title, description: known.description, placeholder, noindex: !!known.noindex };
