@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { MapPin, Calendar, Mail, Phone, ArrowLeft } from "lucide-react";
 import { citySlugForName } from "@/lib/seo-pages";
 
+
 function parseJson(value, fallback) {
   if (value === null || value === undefined) return fallback;
   if (typeof value === "object") return value;
@@ -47,6 +48,7 @@ export default function ListingDetail({
   const [status, setStatus] = useState(hasInitialListing ? "ok" : "loading"); // loading | ok | missing
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [showContact, setShowContact] = useState(false);
+  const [showReport, setShowReport] = useState(false);
 
   useEffect(() => {
     if (initialListing) return;
@@ -362,6 +364,91 @@ export default function ListingDetail({
                 </div>
               )}
             </div>
+
+            {/* Report this listing form */}
+            {showReport ? (
+              <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+                <div className="bg-white rounded-xl shadow-xl w-full max-w-md mx-4 sm:max-w-lg p-6 sm:p-8">
+                  <div className="flex items-center justify-between mb-6">
+                    <h3 className="text-xl font-bold text-gray-900">
+                      Report this listing
+                    </h3>
+                    <button
+                      onClick={() => setShowReport(false)}
+                      className="text-gray-500 hover:text-gray-700"
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  {/* Note: Own this place? */}
+                  <div className="bg-green-50 border-l-4 border-green-500 p-4 mb-6 rounded-r-lg">
+                    <p className="text-sm text-green-800">
+                      Own this place? <a href="/australia/claim" className="font-medium text-green-600 hover:text-green-800">Claim this listing</a> to update hours, photos & details anytime.
+                    </p>
+                  </div>
+
+                  <form className="space-y-4" onSubmit={(e) => {
+                    e.preventDefault();
+                    // Handle report submission
+                    setShowReport(false);
+                  }}>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Reason
+                      </label>
+                      <select
+                        name="reason"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                        required
+                      >
+                        <option value="">Select a reason</option>
+                        <option>spam</option>
+                        <option>inappropriate</option>
+                        <option>scam</option>
+                        <option>duplicate</option>
+                        <option>wrong_category</option>
+                        <option>misleading</option>
+                        <option>illegal</option>
+                        <option>other</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Description
+                      </label>
+                      <textarea
+        name="description"
+        rows={3}
+        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+        placeholder="Provide details about why you're reporting this listing..."
+        required
+        minLength={10}
+        maxLength={1000}
+      />
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <button
+                        type="submit"
+                        className="flex-1 bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors font-medium"
+                        disabled
+                      >
+                        Submit Report
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setShowReport(false)}
+                        className="ml-3 bg-white text-gray-700 py-3 px-4 rounded-lg hover:bg-gray-50 transition-colors"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            ) : null}
 
             {related.length > 0 ? (
               <div className="bg-white rounded-xl shadow-xs border border-gray-100 p-6">
