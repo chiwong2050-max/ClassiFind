@@ -8,6 +8,84 @@ import { notFound } from "next/navigation";
 import { MapPin, Calendar, Mail, Phone, ArrowLeft } from "lucide-react";
 import { citySlugForName } from "@/lib/seo-pages";
 
+// Owner-edit keywords (user says they own/update the business)
+const ownerEditPatterns = [
+  // English
+  "my restaurant", "my business", "my shop", "my listing",
+  "i own", "i am the owner", "i'm the owner",
+  "we own", "our hours", "our opening",
+  "our business", "we are open", "update my", "change our",
+  // German
+  "mein restaurant", "mein geschäft", "unsere Öffnungszeiten",
+  // Spanish
+  "mi negocio", "nuestro horario", "nos horarios",
+  // French
+  "mon restaurant", "mes affaires", "nos horaires",
+];
+
+// New-listing keywords (user wants to add a new place)
+const newListingPatterns = [
+  // English
+  "add my business", "add our business", "add my listing", "list my business",
+  "not listed", "new listing", "submit my business", "please add", "could you add",
+  // German
+  "füge mein business", "neues Inserat",
+  // Spanish
+  "añade mi negocio", "por favor añade",
+  // French
+  "ajoutez mon business", "nouvelle annonce",
+];
+
+// Check textarea text against owner-edit and new-listing keywords
+function checkTypingAndRenderBanner() {
+  const text = textareaValue.trim().toLowerCase();
+
+  // Check new-listing wording FIRST (takes priority)
+  for (const pattern of newListingPatterns) {
+    if (text.includes(pattern.toLowerCase())) {
+      // Determine the country from the listing context
+      // Default to australia, or use the listing's country if available
+      const countryPath = "/australia"; // The listing detail page defaults to Australia
+      return (
+        <div className="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-t-lg mb-4 text-sm">
+          <p className="text-amber-800">
+            Want to add a new place?{" "}
+            <a
+              href={`${countryPath}/post-ad`}
+              className="font-medium text-amber-600 hover:text-amber-800"
+            >
+              Submit a free listing here
+            </a>
+          </p>
+        </div>
+      );
+    }
+  }
+
+  // Check owner-edit wording
+  for (const pattern of ownerEditPatterns) {
+    if (text.includes(pattern.toLowerCase())) {
+      const countryPath = "/australia"; // The listing detail page defaults to Australia
+      return (
+        <div className="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-t-lg mb-4 text-sm">
+          <p className="text-amber-800">
+            Updating your own business?{" "}
+            <a
+              href={`${countryPath}/claim`}
+              className="font-medium text-amber-600 hover:text-amber-800"
+            >
+              Claim this listing
+            </a>
+          </p>
+        </div>
+      );
+    }
+  }
+
+  // No matching wording - return nothing (null)
+  return null;
+}
+
 
 function parseJson(value, fallback) {
   if (value === null || value === undefined) return fallback;
@@ -49,6 +127,7 @@ export default function ListingDetail({
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [showContact, setShowContact] = useState(false);
   const [showReport, setShowReport] = useState(false);
+  const [textareaValue, setTextareaValue] = useState("");
 
   useEffect(() => {
     if (initialListing) return;
@@ -426,8 +505,12 @@ export default function ListingDetail({
         required
         minLength={10}
         maxLength={1000}
+        onInput={(e) => setTextareaValue(e.target.value)}
       />
                     </div>
+
+                    {/* Typing detection banner */}
+                  {checkTypingAndRenderBanner()}
 
                     <div className="flex items-center justify-between">
                       <button
